@@ -1,7 +1,7 @@
 // Turns every document in ~/.jutsu/docs into one page, index.html, that works offline.
 import { homedir } from 'node:os'
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { Marked } from 'marked'
 
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (sign) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[sign])
@@ -33,23 +33,32 @@ const readHeader = (text) => {
 
 const isWebsite = (source) => /^https?:\/\//.test(source)
 
-// A document can belong to a project. Then `project` is its folder, and `sources` are files in it.
+const listOf = (text = '') => text.split(/,\s+/).filter(Boolean)
+
+// Where a source can be: "src/cart.js" in a project, or "shop/src/cart.js" when there are several.
+const placesOf = (source, folders) => {
+  const path = source.replace(/:\d+(-\d+)?$/, '')
+  return folders.flatMap((folder) => [join(folder, path), ...(path.startsWith(`${basename(folder)}/`) ? [join(dirname(folder), path)] : [])])
+}
+
+// A document can be about no project, one or several. `projects` are their folders.
 const readDocument = (docs, file) => {
   const path = join(docs, file)
   const { header, body } = readHeader(readFileSync(path, 'utf8'))
   const written = statSync(path).mtime
-  const projectFolder = (header.project ?? '').replace(/^~(?=\/)/, homedir()).replace(/\/+$/, '')
-  const sources = (header.sources ?? '').split(/,\s+/).filter(Boolean)
+  const folders = listOf(header.projects).map((folder) => folder.replace(/^~(?=\/)/, homedir()).replace(/\/+$/, ''))
+  const sources = listOf(header.sources)
+  const onThisComputer = folders.filter((folder) => existsSync(folder))
   return {
     name: file.replace(/\.md$/, ''),
     title: header.title || file,
     summary: header.summary ?? '',
     written: written.toISOString(),
     sources,
-    project: basename(projectFolder),
-    changed: !existsSync(projectFolder) ? [] : sources.filter((source) => !isWebsite(source)).filter((source) => {
-      const sourcePath = join(projectFolder, source.replace(/:\d+(-\d+)?$/, ''))
-      return !existsSync(sourcePath) || statSync(sourcePath).mtime > written
+    projects: folders.map((folder) => basename(folder)),
+    changed: onThisComputer.length < folders.length ? [] : sources.filter((source) => !isWebsite(source)).filter((source) => {
+      const found = placesOf(source, onThisComputer).find((path) => existsSync(path))
+      return folders.length > 0 && (!found || statSync(found).mtime > written)
     }),
     html: marked.parse(body),
     text: body.replace(/[#*`>|_[\]]/g, ' ').replace(/\s+/g, ' '),

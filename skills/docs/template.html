@@ -31,8 +31,8 @@
   .body th, .body td { text-align: left; vertical-align: top; padding: 8px 14px; border: 1px solid var(--line); }
   .body th { background: var(--panel); font-weight: 600; }
 
-  .project { margin-top: 36px; font-size: 0.9375rem; font-weight: 400; color: var(--soft); }
-  .overview { list-style: none; margin: 4px -12px 0; }
+  .projects { margin-left: 8px; color: var(--soft); font-size: 0.8125rem; font-weight: 400; }
+  .overview { list-style: none; margin: 24px -12px 0; }
   .overview a { display: block; padding: 10px 12px; border-radius: 6px; color: inherit; text-decoration: none; }
   .overview a:hover { background: var(--panel); }
   .overview b { font-weight: 600; font-size: 1.0625rem; }
@@ -88,7 +88,7 @@
   const rank = (doc, query) => {
     const title = doc.title.toLowerCase()
     if (title.startsWith(query)) return 0
-    if (title.includes(query)) return 1
+    if (title.includes(query) || doc.projects.some((name) => name.toLowerCase().includes(query))) return 1
     return `${doc.summary} ${doc.text}`.toLowerCase().includes(query) ? 2 : -1
   }
   const search = (docs, query) => docs
@@ -103,25 +103,16 @@
     }
   }
 
-  // General documents first, then each project by name.
-  const byProject = () => {
-    const names = [...new Set(documents.map((doc) => doc.project))].sort((a, b) => a.localeCompare(b))
-    return names.map((name) => [name || 'General', documents.filter((doc) => doc.project === name)])
-  }
-
   const drawList = () => {
     const query = byId('search').value.trim().toLowerCase()
     const found = query ? search(documents, query) : documents.map((doc) => ({ doc }))
-    const item = ({ doc, score }) => el('li', {}, el('a', { className: 'side-link', href: docLink(doc) }, ...highlighted(doc.title, query),
-      score === 2 ? el('span', { className: 'found' }, ...highlighted(snippet(`${doc.summary} ${doc.text}`, query), query)) : null))
-    if (query) {
-      byId('list').replaceChildren(found.length
-        ? el('ul', {}, ...found.map(item))
-        : el('p', { className: 'nothing', textContent: `Nothing about "${query}" yet. Ask for it with /docs ${query}` }))
-    } else {
-      byId('list').replaceChildren(...byProject().map(([name, docs]) => el('details', { className: 'group', open: true },
-        el('summary', { textContent: name }), el('ul', {}, ...docs.map((doc) => item({ doc }))))))
-    }
+    const items = found.map(({ doc, score }) => el('li', {}, el('a', { className: 'side-link', href: docLink(doc) }, ...highlighted(doc.title, query),
+      doc.projects.length ? el('span', { className: 'projects', textContent: doc.projects.join(', ') }) : null,
+      score === 2 ? el('span', { className: 'found' }, ...highlighted(snippet(`${doc.summary} ${doc.text}`, query), query)) : null)))
+    const nothing = query && !items.length
+    byId('list').replaceChildren(nothing
+      ? el('p', { className: 'nothing', textContent: `Nothing about "${query}" yet. Ask for it with /docs ${query}` })
+      : el('ul', {}, ...items))
     markCurrent()
   }
 
@@ -137,7 +128,7 @@
   const factsOf = (doc) => {
     const linkedFrom = documents.filter((other) => other !== doc && other.html.includes(`href="${docLink(doc)}"`))
     const rows = [
-      ['Project', [doc.project].filter(Boolean)],
+      [doc.projects.length > 1 ? 'Projects' : 'Project', commaList(doc.projects)],
       ['Written', [new Date(doc.written).toLocaleDateString('en-GB', { dateStyle: 'long' })]],
       ['Based on', commaList(doc.sources.map(sourceLink))],
       ['Linked from', commaList(linkedFrom.map((other) => el('a', { href: docLink(other), textContent: other.title })))],
@@ -169,11 +160,10 @@
   const overviewPage = () => el('section', { className: 'column' },
     el('h2', { className: 'title', textContent: documents.length ? 'All documents' : 'Nothing here yet' }),
     documents.length ? null : el('p', { className: 'lead', textContent: 'Ask Claude for your first document, for example: /docs what is a JWT' }),
-    ...byProject().flatMap(([name, docs]) => [
-      el('h3', { className: 'project', textContent: name }),
-      el('ul', { className: 'overview' }, ...docs.map((doc) => el('li', {},
-        el('a', { href: docLink(doc) }, el('b', { textContent: doc.title }), el('span', { textContent: doc.summary }))))),
-    ]))
+    el('ul', { className: 'overview' }, ...documents.map((doc) => el('li', {}, el('a', { href: docLink(doc) },
+      el('b', { textContent: doc.title }),
+      doc.projects.length ? el('small', { className: 'projects', textContent: doc.projects.join(', ') }) : null,
+      el('span', { textContent: doc.summary }))))))
 
   const drawPage = () => {
     const hash = location.hash

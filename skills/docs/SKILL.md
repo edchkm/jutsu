@@ -24,8 +24,8 @@ Change nothing in the project.
 
 - Look in `~/.jutsu/docs/` first. If a document already covers the topic, for the same project,
   improve that one.
-- Decide what it is about. **One project**: how its own code or rules work. **General**: true anywhere,
-  such as a tool or an idea, even when you were asked inside a project.
+- Decide which projects it is about: none, one or several. A tool or an idea that is true anywhere has
+  none, even when you were asked inside a project.
 - About a project: read the code and follow it far enough to be sure.
 - About anything else: look it up, from the official docs first and for the version used here.
 - A very wide topic: write the overview and suggest the next documents. Do not write ten.
@@ -39,7 +39,7 @@ kebab-case:
 ---
 title: How the cart total works
 summary: One plain sentence that answers the topic.
-project: ~/Projects/shop
+projects: ~/Projects/shop
 sources: src/cart.js, src/money.js
 ---
 
@@ -65,8 +65,9 @@ Follow "Writing" in `RULES.md`. For documents, also:
 - **Examples**: run the code ones when you can.
 - **References**: every online page you used, and only pages you opened. Leave the section out when
   you used none.
-- **project** and **sources**: the project's folder, and every file in it you used. The page warns when
-  one changes. General documents have neither, and do not mention the project.
+- **projects** and **sources**: the project folders, and every file in them you used. The page warns
+  when one changes. Several projects: separate them with commas, and start each source with the
+  folder name, such as `shop/src/cart.js`. No project: leave both out, and do not mention any.
 - Link to another document with `[its title](other-name.md)`.
 - Mark guesses as guesses. Never write down passwords, keys, tokens or personal data.
 
