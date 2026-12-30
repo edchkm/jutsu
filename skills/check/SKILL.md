@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS (empty: the current task, or the uncommitted changes if there is none)
 
-Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
+Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
 
 Use a fresh agent when the change spans more than three files, or touches login,
 permissions, money, stored data or a public API, or when the user typed `/check`.

@@ -1,5 +1,5 @@
 ---
-name: j
+name: jutsu
 description: Do a whole coding task - plan it, build it, test it, commit it and recap. Waits for your OK after the plan.
 argument-hint: "<task> (empty: resume)"
 disable-model-invocation: true
@@ -12,7 +12,7 @@ Request: $ARGUMENTS
 Shared folder: `${CLAUDE_SKILL_DIR}`. Read `RULES.md` there first.
 
 Each phase is its own skill, at `~/.claude/skills/<skill>/SKILL.md`. Read that file when you
-reach the phase, not before, and follow it. `/j` is the user's permission to do so.
+reach the phase, not before, and follow it. `/jutsu` is the user's permission to do so.
 
 ## Route
 

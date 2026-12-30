@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS
 
-Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
+Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
 
 No edits to the project in this phase, except the task file.
 

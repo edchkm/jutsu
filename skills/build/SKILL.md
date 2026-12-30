@@ -9,11 +9,11 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS (empty: the approved task in `.jutsu/`)
 
-Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
+Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
 
 A normal task needs an approved plan in `.jutsu/`. When the user approves, or types `/build`
 after seeing the plan, set `Status: approved`. No plan: say so and stop. Tiny tasks that come
-from `/j` need no plan.
+from `/jutsu` need no plan.
 
 Before the first edit, run `diff.sh start <name>` from the shared folder, but not on resume.
 Then, for each step:

@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS (empty: the current task, or the uncommitted changes, or the last commit)
 
-Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
+Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
 
 Five lines at most, then the diff:
 

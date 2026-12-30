@@ -9,9 +9,9 @@ disable-model-invocation: true
 
 What to test: $ARGUMENTS (empty: the page changed by the current task or uncommitted changes)
 
-Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
+Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
 
-This only reports. Do not change the project's code. Fixing is a job for `/j`.
+This only reports. Do not change the project's code. Fixing is a job for `/jutsu`.
 
 ## 1. Look first
 

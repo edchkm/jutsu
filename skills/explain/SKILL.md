@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Question: $ARGUMENTS (empty: explain the current changes)
 
-Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
+Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
 
 Change nothing. Read the code before you answer, and follow the calls far enough to be sure. For
 "why" questions, also read the git history, and say which parts are your guess.

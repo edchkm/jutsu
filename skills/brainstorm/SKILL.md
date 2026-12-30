@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Topic: $ARGUMENTS
 
-Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
+Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
 
 Change nothing. The user decides, you help them think. Give your honest opinion, also when it is
 "do not build this".
@@ -57,4 +57,4 @@ Stop after about five questions, earlier when nothing important is left, or when
 - **Decided**: the choices made, one line each.
 - **Still weak**: each open risk, with a suggested fix.
 - **Next**: one line the user can paste, which holds the decisions so a new chat understands it:
-  `/j <the task, with what was decided>`
+  `/jutsu <the task, with what was decided>`
