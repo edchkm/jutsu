@@ -22,6 +22,10 @@
 
   .case-link { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
 
+  .code { color: var(--soft); font-size: 0.875rem; font-weight: 400; white-space: nowrap; }
+  .side .code { display: block; }
+  .code.after { margin-left: 10px; }
+  .case code { background: var(--panel); padding: 2px 6px; border-radius: 4px; }
   .mark { font-weight: 700; }
   .passed { color: var(--pass); }
   .failed { color: var(--alert); }
@@ -105,6 +109,7 @@
       <p class="summary" id="summary"></p>
       <p class="alert notice" id="notice" hidden>This report has detailed request data. Known secrets are hidden, but check the logs for private data before you share it.</p>
       <p class="about">Tested on <span id="date"></span> at <a id="url"></a></p>
+      <p class="about" id="before" hidden></p>
       <div id="to-fix"></div>
       <h3>Results by group</h3>
       <ul class="groups" id="groups"></ul>
@@ -198,6 +203,14 @@
       el('ol', { className: 'logs' }, ...lines))
   }
 
+  const when = (time) => new Date(time).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })
+
+  // A link to another case, by its code.
+  const caseButton = (code) => {
+    const index = data.cases.findIndex((item) => item.code === code)
+    return el('button', { className: 'jump', textContent: code, title: data.cases[index].title, onclick: () => showCase(index, true) })
+  }
+
   const showCase = (index, moveFocus) => {
     const item = data.cases[index]
     const video = item.video && el('video', { src: item.video, controls: true, preload: 'metadata', playsInline: true })
@@ -222,8 +235,9 @@
     byId('case').replaceChildren(...[
       heading,
       el('p', { className: 'status' },
+        item.code ? `${item.code}: ` : null,
         el('b', { className: item.status, textContent: `${words[item.status].mark} ${words[item.status].label}` }),
-        ` on ${item.device.toLowerCase()}, took ${plural(Math.max(1, Math.round(item.seconds)), 'second', 'seconds')}`),
+        ` on ${item.device.toLowerCase()}, took ${plural(Math.max(1, Math.round(item.seconds)), 'second', 'seconds')}${item.fromBefore ? `. Not in the last run, tested on ${when(item.testedAt)}` : ''}`),
       el('dl', { className: 'compare' },
         el('div', {}, el('dt', { textContent: 'What should happen' }), el('dd', { textContent: item.expected || 'Not written down.' })),
         el('div', { className: item.status === 'failed' ? 'broken' : '' },
@@ -233,6 +247,10 @@
       video && el('h3', { textContent: 'Video' }),
       video,
       logsOf(item, watch),
+      item.code && el('h3', { textContent: 'Run it again' }),
+      item.code && el('p', {}, 'Type ', el('code', { textContent: `/test-web-report ${item.code}` }),
+        ...(item.related?.length ? [' in Claude Code, and add ', el('code', { textContent: 'related' }), ' to include ',
+          ...item.related.flatMap((code, i) => [i ? ', ' : '', caseButton(code)])] : [' in Claude Code']), '.'),
       item.error
         ? el('details', {},
             el('summary', { textContent: 'Technical details for developers' }),
@@ -241,7 +259,7 @@
     ].filter(Boolean))
     show('case', links[index])
     if (moveFocus) {
-      history.replaceState(null, '', `#case-${index + 1}`)
+      history.replaceState(null, '', `#${item.code || `case-${index + 1}`}`)
       heading.focus({ preventScroll: true })
       byId('case').scrollIntoView({ block: 'start' })
     }
@@ -290,14 +308,17 @@
   byId('summary').hidden = !data.summary
   byId('old').hidden = !data.notesAreOld || !data.summary
   byId('notice').hidden = !data.detailed
-  byId('date').textContent = new Date(data.testedAt).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })
+  byId('date').textContent = when(data.testedAt)
+  const before = data.cases.filter((item) => item.fromBefore).length
+  byId('before').textContent = before ? `The last run tested ${data.cases.length - before} of ${data.cases.length} cases. The others show their result from before.` : ''
+  byId('before').hidden = !before
   byId('url').textContent = data.url
   if (/^https?:/.test(data.url)) byId('url').href = data.url
 
   const groups = new Set(data.cases.map((item) => item.group))
   const links = data.cases.map((item, index) => el('button', { className: 'side-link case-link', onclick: () => showCase(index, true) },
     el('span', { className: `mark ${item.status}`, textContent: words[item.status].mark, ariaLabel: words[item.status].label, role: 'img' }),
-    el('span', { textContent: item.title })))
+    el('span', {}, item.code ? el('span', { className: 'code', textContent: item.code }) : null, item.title)))
   for (const group of groups) {
     byId('cases').append(el('h2', { textContent: group }), ...links.filter((_, i) => data.cases[i].group === group))
   }
@@ -319,13 +340,14 @@
       el('ul', { className: 'to-fix' }, ...data.cases.map((item, index) => item.status !== 'failed' ? null : el('li', {},
         el('button', { onclick: () => showCase(index, true) },
           el('span', { className: 'mark failed', textContent: words.failed.mark, ariaHidden: 'true' }),
-          el('span', { className: 'name', textContent: item.title }),
+          el('span', {}, el('span', { className: 'name', textContent: item.title }), item.code ? el('span', { className: 'code after', textContent: item.code }) : null),
           el('span', { className: 'what', textContent: whatHappened(item) }))))))
   }
 
   byId('summary-link').onclick = showSummary
 
-  const fromLink = Number(location.hash.replace('#case-', '')) - 1
+  const byCode = data.cases.findIndex((item) => item.code && `#${item.code}` === location.hash)
+  const fromLink = byCode >= 0 ? byCode : Number(location.hash.replace('#case-', '')) - 1
   if (data.cases[fromLink]) showCase(fromLink, false)
   else show('overview', byId('summary-link'))
 </script>

@@ -1,7 +1,7 @@
 // Puts every screenshot and video in a browser frame: the address bar, and optionally key
 // presses and network requests. They sit around the page, so they never cover it.
 import { copyFileSync, mkdirSync, rmSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from '@playwright/test'
 
@@ -46,8 +46,11 @@ const copyUnframed = (item, reportDir) => {
 
 export const frameMedia = async (dir, cases, show) => {
   const reportDir = join(dir, 'report')
-  rmSync(join(reportDir, 'media'), { recursive: true, force: true })
-  mkdirSync(join(reportDir, 'media'), { recursive: true })
+  for (const item of cases) {
+    if (item.key) rmSync(join(reportDir, 'media', item.key), { recursive: true, force: true })
+    const files = [item.video, ...item.steps.map((step) => step.screenshot)].filter(Boolean)
+    for (const file of files) mkdirSync(dirname(join(reportDir, file)), { recursive: true })
+  }
 
   const browser = await chromium.launch()
   const waiting = [...cases]

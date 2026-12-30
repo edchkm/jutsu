@@ -11,7 +11,7 @@ const problemLines = (item) => [...new Set(item.logs.filter((line) => line.probl
 
 export const printResults = (dir, cases) => {
   for (const item of cases) {
-    console.log(`${item.status === 'failed' ? 'FAILED' : item.status} ${item.title} (${item.device}, ${item.seconds.toFixed(1)}s)`)
+    console.log(`${item.status === 'failed' ? 'FAILED' : item.status} ${item.code ? `${item.code} ` : ''}${item.title} (${item.device}, ${item.seconds.toFixed(1)}s)`)
     if (item.status !== 'failed') continue
     const at = item.steps.findIndex((step) => !step.passed)
     if (at >= 0) console.log(`  stopped at step ${at + 1}: ${item.steps[at].title}`)

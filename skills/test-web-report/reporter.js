@@ -1,6 +1,7 @@
 // Collects each case with its video and screenshots into report/, then builds the page.
-import { writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { readTitle, topicsOf } from './case.js'
 import { printResults } from './console.js'
 import { frameMedia } from './frame.js'
 import { buildReport } from './report.js'
@@ -18,6 +19,39 @@ const hidePassword = (text) => {
 const SHOWN_TEXT = ['expected', 'title', 'text', 'url', 'value', 'sent', 'received']
 const readStory = (json) => JSON.parse(json, (key, value) => (SHOWN_TEXT.includes(key) ? hidePassword(value) : value))
 
+// Folder name for the files of a case. Cases without a code use their title.
+const keyOf = ({ code, title, device }) => code || `${title}-${device}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 80)
+
+// Playwright empties its own folder on every run, so the originals move to a safe place.
+const keepOriginals = (dir, item) => {
+  const folder = join(dir, 'originals', item.key)
+  rmSync(folder, { recursive: true, force: true })
+  mkdirSync(folder, { recursive: true })
+  const keep = (path, name) => {
+    if (!path || !existsSync(path)) return null
+    renameSync(path, join(folder, name))
+    return join(folder, name)
+  }
+  const rawVideo = keep(item.rawVideo, 'video.webm')
+  return {
+    ...item,
+    rawVideo,
+    video: rawVideo && `media/${item.key}/video.webm`,
+    steps: item.steps.map((step, n) => {
+      const rawScreenshot = keep(step.rawScreenshot, `step-${n + 1}.png`)
+      return { ...step, rawScreenshot, screenshot: rawScreenshot && `media/${item.key}/step-${n + 1}.png` }
+    }),
+  }
+}
+
+// When only some cases ran, the other ones stay in the report with their last result.
+const casesFromBefore = (dir, ran) => {
+  const path = join(dir, 'results.json')
+  if (!process.env.J_TEST_SOME || !existsSync(path)) return []
+  const last = JSON.parse(readFileSync(path, 'utf8'))
+  return last.cases.filter((item) => item.key && !ran.some(({ key }) => key === item.key))
+}
+
 export default class Reporter {
   cases = []
 
@@ -32,7 +66,8 @@ export default class Reporter {
     this.cases.push({
       file: test.location.file,
       line: test.location.line,
-      title: test.title,
+      ...readTitle(hidePassword(test.title)),
+      topics: topicsOf(test.tags),
       group: test.parent.title.endsWith('.js') ? 'Cases' : test.parent.title,
       device: test.parent.project()?.name ?? '',
       status: result.status === 'passed' || result.status === 'skipped' ? result.status : 'failed',
@@ -47,20 +82,30 @@ export default class Reporter {
   async onEnd() {
     if (!this.cases.length) return console.error('Nothing was tested. The last report was kept.')
     const dir = process.env.J_TEST_DIR
-    this.cases.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line)
-    const cases = this.cases.map(({ file, line, ...item }, index) => ({
-      ...item,
-      video: item.rawVideo && `media/case-${index + 1}.webm`,
-      steps: item.steps.map((step, n) => ({
-        ...step,
-        screenshot: step.rawScreenshot && `media/case-${index + 1}-step-${n + 1}.png`,
-      })),
-    }))
-    const results = { url: process.env.J_TEST_URL, testedAt: new Date().toISOString(), detailed: Boolean(process.env.J_TEST_DETAILED), cases }
+    const testedAt = new Date().toISOString()
+    const detailed = Boolean(process.env.J_TEST_DETAILED)
+    if (!process.env.J_TEST_SOME) {
+      for (const folder of ['originals', 'report/media']) rmSync(join(dir, folder), { recursive: true, force: true })
+    }
+
+    const used = new Set()
+    const ran = this.cases.map((item) => {
+      let key = keyOf(item)
+      if (used.has(key)) {
+        console.warn(`Two cases are called ${key}. Give one a new code.`)
+        while (used.has(key)) key += '-again'
+      }
+      used.add(key)
+      return keepOriginals(dir, { ...item, key, testedAt, detailed })
+    })
+    const before = casesFromBefore(dir, ran)
+    const cases = [...ran, ...before].sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line)
+    const results = { url: process.env.J_TEST_URL, testedAt, detailed: cases.some((item) => item.detailed), cases }
     writeFileSync(join(dir, 'results.json'), JSON.stringify(results, null, 2))
 
-    await frameMedia(dir, cases, process.env.J_TEST_SHOW ?? '')
-    printResults(dir, cases)
+    await frameMedia(dir, ran, process.env.J_TEST_SHOW ?? '')
+    printResults(dir, ran)
+    if (before.length) console.log(`\nNot run now, kept from before: ${before.map(({ code, title, status }) => `${code || title} (${status})`).join(', ')}`)
     console.log(`\nReport: ${buildReport(dir)}`)
   }
 }

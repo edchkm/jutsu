@@ -58,6 +58,14 @@ If another skill has the same name, use the full one, such as `/jutsu:commit`.
 or "show network" to see those in the pictures, or `--detailed-request` for full request logs. It
 downloads its own browser the first time.
 
+Every case has a code, so you can point to it later:
+
+```
+/test-web-report SIGNIN-3            only this case
+/test-web-report SIGNIN-3 related    this case and the ones it may affect
+/test-web-report failed              only what failed last time
+```
+
 ![Test report: 5 of 8 sign-in cases work and 3 need fixing, with the reason for each](images/test-report.png)
 
 **`/docs`** keeps your documents in one searchable page that works offline. Type `/docs` to open it.
