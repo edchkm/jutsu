@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Claim: $ARGUMENTS (empty: the last claim made in this chat, yours included)
 
-Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
 
 Change nothing in the project. Judge the claim, not the person who made it. Your own earlier
 claims get no extra trust.

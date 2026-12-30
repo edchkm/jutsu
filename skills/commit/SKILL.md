@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 What: $ARGUMENTS (empty: decide as below)
 
-Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
 Write the title as "Git" in `RULES.md` says.
 
 ## Work done by jutsu

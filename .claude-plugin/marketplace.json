@@ -1,0 +1,12 @@
+{
+  "name": "jutsu",
+  "owner": { "name": "edchkm" },
+  "description": "The jutsu skills for Claude Code.",
+  "plugins": [
+    {
+      "name": "jutsu",
+      "source": "./",
+      "description": "Small, readable skills for building software with Claude Code: plan, build, check, test, commit and explain."
+    }
+  ]
+}

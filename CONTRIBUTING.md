@@ -18,10 +18,19 @@ Read this before you add or change a skill.
 | `skills/jutsu/SKILL.md` | The whole loop. It reads the other skills when it reaches them |
 | `skills/jutsu/RULES.md` | Preferences that every skill reads first |
 | `skills/jutsu/diff.sh` | Shows and commits only the changes of the current task |
-| `skills/docs`, `skills/test-web-report` | Skills with their own code and npm packages |
-| `install.sh` | Links the skills into `~/.claude/skills` and installs their packages |
+| `skills/docs`, `skills/test-web-report` | Skills with their own code |
+| `package.json` | The npm packages of all skills. Exact versions, because Claude Code installs them for the user |
+| `.claude-plugin/` | Makes this repo a plugin, and the place to install it from |
+| `install.sh` | Only for working on jutsu: links the skills into `~/.claude/skills`, so edits work right away |
 
 In the projects where jutsu is used, everything it saves goes in `.jutsu/`, which git ignores.
+
+People install jutsu as a plugin. That sets three limits:
+
+- Never write a fixed install path. Use `${CLAUDE_SKILL_DIR}`, and `${CLAUDE_SKILL_DIR}/../<skill>` for
+  another skill.
+- Never save anything inside the plugin: an update replaces it.
+- There is no version number, so every pushed commit is an update for users. `main` must always work.
 
 ## Add a skill
 
@@ -50,7 +59,7 @@ removes old links.
 
 ## Test it before you commit
 
-Reading a skill is not a test. Run it for real, in a throwaway git repo outside this one:
+Run `claude plugin validate .` first. Reading a skill is not a test. Run it for real, in a throwaway git repo outside this one:
 
 ```bash
 claude -p "/<name> <a real request>" --permission-mode bypassPermissions < /dev/null

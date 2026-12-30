@@ -1,0 +1,9 @@
+{
+  "name": "jutsu",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "marked": "18.4.5"
+  }
+}

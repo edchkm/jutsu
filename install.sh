@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Links every skill into ~/.claude/skills, where the folder name becomes the command.
+# For working on jutsu itself: links every skill into ~/.claude/skills, so edits work right away.
+# To just use jutsu, install the plugin instead. See README.md.
 # Safe to run again. Never touches skills that come from somewhere else.
 set -euo pipefail
 cd "$(dirname "$0")/skills"
@@ -21,8 +22,5 @@ for skill in */; do
   echo "linked /$skill"
 done
 
-# These have their own packages, so projects do not need them.
-for skill in docs test-web-report; do
-  npm ci --no-fund --no-audit --prefix "$skill"
-done
-./test-web-report/node_modules/.bin/playwright install --only-shell chromium
+cd ..
+npm ci --no-fund --no-audit

@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Topic: $ARGUMENTS
 
-Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
 
 - **Empty**: run `bash "${CLAUDE_SKILL_DIR}/open.sh"`, reply with the path, and stop.
 - **Update or remove a document**: change or delete its file, then go to step 3.

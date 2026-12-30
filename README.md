@@ -2,6 +2,23 @@
 
 My way of building software with Claude Code: small, readable, one approval.
 
+## Install
+
+Type these in Claude Code:
+
+```
+/plugin marketplace add edchkm/jutsu
+/plugin install jutsu@jutsu
+```
+
+You need Node.js. `/test-web-report` downloads its browser the first time you use it.
+
+Update from the terminal: `claude plugin marketplace update jutsu && claude plugin update jutsu@jutsu`
+
+## Commands
+
+If another skill has the same name, use the full one, such as `/jutsu:commit`.
+
 | Command | What it does |
 |---|---|
 | `/jutsu <task>` | The whole loop. Empty: resume the unfinished task |
@@ -17,7 +34,8 @@ My way of building software with Claude Code: small, readable, one approval.
 | `/docs <topic>` | Write a document about anything and open it in the browser, in a searchable list. Empty: just open the list |
 | `/learn` | Turn a repeated mistake into a test or a rule |
 
+## Good to know
+
 - My preferences: `skills/jutsu/RULES.md`. Every command reads it.
-- Install, or after adding a skill: `./install.sh`. The folder name is the command name.
 - Add a skill only for a separate job I have needed at least twice.
 - Changing jutsu itself: read `CONTRIBUTING.md`.

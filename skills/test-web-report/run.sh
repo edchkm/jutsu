@@ -41,4 +41,8 @@ mkdir -p "$root/.jutsu/tests/node_modules"
 ln -sfn "$here/lib" "$root/.jutsu/tests/node_modules/j-test"
 
 cd "$here"
-J_TEST_DIR=$dir J_TEST_URL=$url exec ./node_modules/.bin/playwright test --config playwright.config.js ${playwright_options[@]+"${playwright_options[@]}"}
+playwright="$here/../../node_modules/.bin/playwright"
+[[ -x $playwright ]] || { echo "jutsu's packages are missing: run npm ci in $(cd ../.. && pwd)" >&2; exit 1; }
+# Downloads the browser the first time. Does nothing when it is already there.
+"$playwright" install --only-shell chromium >&2
+J_TEST_DIR=$dir J_TEST_URL=$url exec "$playwright" test --config playwright.config.js ${playwright_options[@]+"${playwright_options[@]}"}

@@ -1,8 +1,0 @@
-{
-  "name": "j-test",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@playwright/test": "^1.66.1"
-  }
-}

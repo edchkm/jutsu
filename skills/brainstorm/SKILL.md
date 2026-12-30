@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Topic: $ARGUMENTS
 
-Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
 
 Change nothing. The user decides, you help them think. Give your honest opinion, also when it is
 "do not build this".

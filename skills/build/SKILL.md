@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS (empty: the approved task in `.jutsu/`)
 
-Shared folder: `~/.claude/skills/jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
 
 A normal task needs an approved plan in `.jutsu/`. When the user approves, or types `/build`
 after seeing the plan, set `Status: approved`. No plan: say so and stop. Tiny tasks that come
