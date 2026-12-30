@@ -1,5 +1,5 @@
 // Builds report/index.html from results.json and notes.json.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { frameMedia } from './frame.js'
@@ -9,14 +9,17 @@ const readJson = (path, fallback) => (existsSync(path) ? JSON.parse(readFileSync
 export const buildReport = (dir) => {
   const results = readJson(join(dir, 'results.json'))
   if (!results) throw new Error(`No results in ${dir}. Run the tests first.`)
-  const notes = readJson(join(dir, 'notes.json'), {})
+  const notesPath = join(dir, 'notes.json')
+  const notes = readJson(notesPath, {})
+  const notesAreOld = existsSync(notesPath) && statSync(notesPath).mtime < new Date(results.testedAt)
   const unknown = Object.keys(notes.cases ?? {}).filter((title) => !results.cases.some((item) => item.title === title))
-  if (unknown.length) console.warn(`notes.json has cases that were not run: ${unknown.join(', ')}`)
+  if (unknown.length && !notesAreOld) console.warn(`notes.json has cases that were not run: ${unknown.join(', ')}`)
 
   const data = {
     ...results,
     title: notes.title ?? 'Test report',
     summary: notes.summary ?? '',
+    notesAreOld,
     // The rest is already in the pictures, and raw paths would show the user's folders.
     cases: results.cases.map(({ rawVideo, viewport, addresses, keys, requests, ...item }) => ({
       ...item,

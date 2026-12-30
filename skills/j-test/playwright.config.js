@@ -13,7 +13,7 @@ const video = (size) => ({
 export default defineConfig({
   testDir: process.env.J_TEST_DIR,
   outputDir: `${process.env.J_TEST_DIR}/raw`,
-  reporter: [['list'], ['./reporter.js']],
+  reporter: [['./reporter.js']],
   timeout: 60_000,
   expect: { timeout: 7_000 },
   fullyParallel: true,

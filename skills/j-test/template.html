@@ -93,6 +93,7 @@
   .headers { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 4px 16px; font-size: 0.875rem; }
   .headers dt { color: var(--soft); overflow-wrap: anywhere; }
   .headers dd { overflow-wrap: anywhere; }
+  .old { color: var(--soft); margin-top: 14px; }
   .notice { margin-top: 24px; padding: 12px 16px; border-left: 4px solid var(--fail); background: var(--fail-bg); max-width: 70ch; }
   .logs .step { background: var(--side); font-weight: 600; }
   .logs .problem { background: var(--fail-bg); }
@@ -128,6 +129,7 @@
   <main>
     <section class="overview" id="overview">
       <h2 class="verdict" id="verdict" tabindex="-1"></h2>
+      <p class="old" id="old" hidden>The text below was written for an earlier run, so it may be out of date. The results are from this run.</p>
       <p class="summary" id="summary"></p>
       <p class="notice" id="notice" hidden>This report has detailed request data. Known secrets are hidden, but check the logs for private data before you share it.</p>
       <p class="about">Tested on <span id="date"></span> at <a id="url"></a></p>
@@ -184,10 +186,12 @@
   }
 
   const whatHappened = (item) => {
-    if (item.status === 'passed') return item.note || 'Just as expected.'
+    if (item.status === 'passed') return (!data.notesAreOld && item.note) || 'Just as expected.'
     if (item.status === 'skipped') return item.note || 'This case was not tested.'
     const stopped = item.steps.find((step) => !step.passed)
-    return item.note || (stopped ? `It stopped at "${stopped.title}".` : 'It did not finish.')
+    const plain = stopped ? `It stopped at step ${item.steps.indexOf(stopped) + 1}: ${stopped.title}.` : 'It did not finish.'
+    if (!item.note) return plain
+    return data.notesAreOld ? `${plain} Note from an earlier run: ${item.note}` : item.note
   }
 
   const kinds = { step: 'Step', console: 'Message', warning: 'Warning', error: 'Error', crash: 'Crash', request: 'Request', note: 'Note' }
@@ -312,6 +316,7 @@
   byId('verdict').textContent = verdict()
   byId('summary').textContent = data.summary
   byId('summary').hidden = !data.summary
+  byId('old').hidden = !data.notesAreOld || !data.summary
   byId('notice').hidden = !data.detailed
   byId('date').textContent = new Date(data.testedAt).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })
   byId('url').textContent = data.url

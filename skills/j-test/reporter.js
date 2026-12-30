@@ -1,6 +1,7 @@
 // Collects each case with its video and screenshots into report/, then builds the page.
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { printResults } from './console.js'
 import { frameMedia } from './frame.js'
 import { buildReport } from './report.js'
 
@@ -19,6 +20,11 @@ const readStory = (json) => JSON.parse(json, (key, value) => (SHOWN_TEXT.include
 
 export default class Reporter {
   cases = []
+
+  // Mistakes in a test file, such as a typo, show up here and not as a failed case.
+  onError(error) {
+    console.error(hidePassword(plainText(error.message ?? error.value)))
+  }
 
   onTestEnd(test, result) {
     const attachment = (name) => result.attachments.find((item) => item.name === name)
@@ -39,6 +45,7 @@ export default class Reporter {
   }
 
   async onEnd() {
+    if (!this.cases.length) return console.error('Nothing was tested. The last report was kept.')
     const dir = process.env.J_TEST_DIR
     this.cases.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line)
     const cases = this.cases.map(({ file, line, ...item }, index) => ({
@@ -53,6 +60,7 @@ export default class Reporter {
     writeFileSync(join(dir, 'results.json'), JSON.stringify(results, null, 2))
 
     await frameMedia(dir, cases, process.env.J_TEST_SHOW ?? '')
+    printResults(dir, cases)
     console.log(`\nReport: ${buildReport(dir)}`)
   }
 }
