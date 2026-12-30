@@ -81,3 +81,5 @@ claude plugin marketplace update jutsu && claude plugin update jutsu@jutsu
 ```
 
 Want to change jutsu itself? Read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+License: [MIT](LICENSE)
