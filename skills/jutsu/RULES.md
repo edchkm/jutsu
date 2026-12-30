@@ -52,9 +52,14 @@ wins where they disagree. Keep this page under 65 lines.
   `fix: ...`, `refactor: ...`, `docs: ...`, `chore: ...`.
 - Never push, stash or switch branch unless the user asks.
 
-## Talking
+## Writing
 
-- Casual and straight to the point, like messaging a teammate. Answer first, no long output,
-  no running commentary while working.
-- Explain so a junior gets it in one read: everyday words, and a few words on any term they may
-  not know. Say what it means for the app, not only what the code does.
+For every answer, recap, explanation and document. The reader is a junior who has not seen this code.
+
+- Answer first. Casual and straight to the point, like messaging a teammate.
+- Short sentences, everyday words, one idea each. Explain a hard term in a few words, once.
+- Say what it means for the app or its user, not only what the code does.
+- Use a small example with real values when it explains faster than words.
+- Each skill has an answer format. Keep its labels and order, leave out parts with nothing to say,
+  and add nothing around it.
+- Before sending, cut what the reader would not miss: background, repeats, obvious remarks.

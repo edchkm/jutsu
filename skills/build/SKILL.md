@@ -23,11 +23,11 @@ Then, for each step:
 3. It works: tick the step. It does not: find the cause before you try again, and undo
    whatever did not help.
 
-**Stop after three failed tries at one step.** Set `Status: stuck`, then say what you tried,
-what you saw and what you think the cause is. Never weaken a check to make it pass.
+**Stop after three failed tries at one step.** Set `Status: stuck` and answer in the
+"stuck" format. Never weaken a check to make it pass.
 
 **Stop if the plan is wrong**, for example if a step needs something under "Not touching".
-Say what you found and suggest the change to the plan.
+Answer in the "stuck" format.
 
 ## Before the recap
 
@@ -43,3 +43,14 @@ Say what you found and suggest the change to the plan.
 
 Normal tasks continue with `/check`. Then `/commit`, then `/recap`. Tiny tasks
 skip `/check`.
+
+## Answer
+
+When it works, the recap is the only answer. When you had to stop:
+
+```markdown
+**Stuck at:** the step, and what goes wrong.
+**Tried:** each try and what it showed, one line each.
+**Likely cause:** your best guess, called a guess.
+**Your call:** the choice to make, with your pick.
+```

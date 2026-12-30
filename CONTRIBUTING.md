@@ -43,6 +43,8 @@ People install jutsu as a plugin. That sets three limits:
    - `argument-hint`: what to type, and what happens when it is empty.
    - `disable-model-invocation: true`: it runs only when someone types it.
    - The "Shared folder" line, so it reads `RULES.md`.
+   - An `## Answer` section with the exact format of the reply: bold labels, then what goes there. How to
+     write is already in "Writing" in `RULES.md`, so do not repeat it.
 3. Add a row to the right table in `README.md`.
 4. If the loop should use it, add it to `skills/jutsu/SKILL.md`.
 5. Run `./install.sh`, then open a new Claude Code session.

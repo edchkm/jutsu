@@ -45,13 +45,21 @@ everything in one batch. Start with the question most likely to change or kill t
 - What happens to the data and users already there?
 - How will you know it works, and how do you undo it?
 
-With each question, say in one line why it matters and suggest an answer. Use facts from the code
+Ask it like this:
+
+```markdown
+**Question 1:** the question, in one sentence.
+**Why it matters:** what breaks if the answer is wrong.
+**My guess:** the answer you would give.
+```
+
+Use facts from the code
 where you can, with file and line. A vague answer, such as "should be fine": say so once and ask
 how exactly. The user may park a question. Do not ask what the code can answer.
 
 Stop after about five questions, earlier when nothing important is left, or when the user says so.
 
-## 4. Wrap up
+## 4. Answer
 
 - **Verdict**: build it, change it, or drop it, with the reason in one line.
 - **Decided**: the choices made, one line each.

@@ -29,8 +29,8 @@ No edits to the project in this phase, except the task file.
 
 4. **Write** `.jutsu/<name>.md`. If `.jutsu/` is new, first create `.jutsu/.gitignore`
    containing `*`, so git ignores the folder.
-5. **Show the plan** in chat, about 20 lines at most, and wait for approval. On changes,
-   update the file and show only what changed.
+5. **Show the plan** in chat, as under "Answer", and wait for approval. On changes, update the
+   file and show only what changed.
 
 ## Task file
 
@@ -65,3 +65,25 @@ Type: bug
 
 "Done when" must be about real behaviour, such as a request and its response or a screen
 and what it shows. "The code compiles" does not count.
+
+## Answer
+
+About 20 lines at most:
+
+```markdown
+**Goal:** what will be true for the user.
+
+**Steps**
+1. One change, in plain words (`path/file.ts`)
+
+**Done when:** the checks that will prove it.
+
+**Also affected:** other places that must change, and why.
+
+**I assumed:** small choices made without asking.
+
+OK to build this?
+```
+
+Questions come before the plan. Number them, each with a suggested answer: `1. <question> I'd go
+with <answer>, because <reason>.`

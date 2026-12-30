@@ -51,25 +51,27 @@ Only mistakes people really make.
 - [Page title](https://example.com/official-page): what it was used for
 ```
 
-Write it for a junior who has never seen the topic:
+Follow "Writing" in `RULES.md`. For documents, also:
 
 - **Short.** Aim for one screen, about 300 words without code. Only "In short" is required: leave out
   or rename any other section when the topic does not need it.
-- **Plain.** Short sentences, everyday words, one idea at a time. Explain a hard term in a few words
-  the first time you use it.
-- **Examples** where they explain faster than words. Run the code ones when you can.
+- **Examples**: run the code ones when you can.
 - **References**: every online page you used, and only pages you opened. Leave the section out when
   you used none.
 - **sources**: every project file you used. The page warns when one of them changes.
 - Link to another document with `[its title](other-name.md)`.
 - Mark guesses as guesses. Never write down passwords, keys, tokens or personal data.
 
-Then read it once more as that junior, and cut every sentence they would not miss: background,
-repeats, obvious remarks, side facts. If a step would make them ask "what does that mean?", fix it.
+Then read it once more as a junior. If a step would make them ask "what does that mean?", fix it.
 
 ## 3. Open it
 
 Run `bash "${CLAUDE_SKILL_DIR}/open.sh" <name>` (no name after removing one).
 
-Reply in two or three lines: the short answer to the topic, anything you could not check, and the
-path of the document.
+## Answer
+
+```markdown
+**In short:** the answer to the topic, in one or two sentences.
+**Not checked:** what you could not confirm.
+**Document:** the path of the file.
+```

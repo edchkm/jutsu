@@ -14,9 +14,21 @@ Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unle
 Change nothing. Read the code before you answer, and follow the calls far enough to be sure. For
 "why" questions, also read the git history, and say which parts are your guess.
 
-1. The answer, in one or two sentences.
-2. How it flows, in three to six short steps, each with `path/file.ts:line`.
-3. Only if useful: one small example with real values, or one thing that is easy to get wrong.
+## Answer
 
-About 15 lines at most. Explain any term a junior may not know in a few words. If the question
-has a wrong idea in it, say that first.
+```markdown
+**In short:** the answer, in one or two sentences.
+
+**How it works**
+1. One short step, in plain words (`path/file.ts:line`)
+2. Three to six steps in total
+
+**Example:** real values going in, and what comes out.
+
+**Watch out:** the one thing that is easy to get wrong.
+```
+
+- At most 15 lines and 150 words. "In short" is required. Leave out any other part that adds nothing.
+- Say what a step does before naming the function that does it.
+- If the question has a wrong idea in it, correct that in "In short".
+- Too big for this format: explain the main path, and suggest `/docs <topic>` for the rest.

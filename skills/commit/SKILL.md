@@ -29,4 +29,12 @@ When the user typed `/commit` and there is no finished jutsu task left to commit
    Do not open files that look like secrets.
 5. Do not edit the code. If a commit hook fails, show the error and stop. Never skip hooks.
 
-Reply with one line per commit, hash and title, plus anything left out.
+## Answer
+
+```markdown
+- `<short hash>` <title>
+
+**Left out:** the files, and why.
+```
+
+One line for each commit. Nothing committed: say why in one sentence.

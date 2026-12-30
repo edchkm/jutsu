@@ -28,8 +28,8 @@ This only reports. Do not change the project's code. Fixing is a job for `/jutsu
 ## 2. Write the cases
 
 Put them in `.jutsu/tests/<name>/<name>.spec.js` at the project root, with a short kebab-case
-name. Usually five to ten cases, in these
-groups, skipping what does not fit: Normal use, Wrong input, Empty and edge cases, Small screens.
+name. Usually five to ten cases, in the groups that fit: Normal use, Wrong input, Empty and edge
+cases, Small screens.
 
 ```js
 import { test, expect } from 'j-test'
@@ -52,49 +52,46 @@ test.describe('Wrong input', () => {
 - Every `step` takes a screenshot when it ends, so put the `expect` inside the step.
 - Each case stands alone and has its own title. Phone cases: `test('...', { tag: '@mobile' }, ...)`.
 - Find things by role, label or text. No fixed waits.
-- `expected` is what a user should get, from the task, the docs or common sense. Never copy it
-  from what the page happens to do now.
+- `expected` is what a user should get. Never copy it from what the page happens to do now.
 
 ## 3. Run
 
 `bash "${CLAUDE_SKILL_DIR}/run.sh" <name> <base url>`
 
-Every screenshot and video gets the address bar above the page. The user can ask for more below it:
-key presses with `--show=keys`, requests with `--show=network`, or both with `--show=keys,network`.
-
-Asked for after a run? `run.sh <name> report --show=keys,network` redoes the pictures without
-testing again. Secret fields show dots. To show single key presses, type with
-`pressSequentially()`, because `fill()` shows the whole text at once.
+Pictures always show the address bar. On request, `--show=keys`, `--show=network` or
+`--show=keys,network` adds key presses and requests below the page. After a run, use
+`run.sh <name> report --show=...` to redo the pictures without testing again. To show single key
+presses, type with `pressSequentially()`. Secret fields show dots.
 
 **`--detailed-request`** saves what each request sent and got back, with headers and time, in the
-logs. Use it when the user asks. If a failure comes from a request and the cause is not clear,
-run again with it and say so. Known secrets are hidden, but other private data is not: tell the
-user to check the logs before sharing that report.
+logs. Use it when the user asks, or when a request failed and the cause is not clear. Known secrets
+are hidden, other private data is not: say so before the user shares that report.
 
-Cases run three at a time. Add `--workers=1` if they change the same data.
-
-The output has what you need: each failure with its error, log problems and screenshot. Open the
-screenshot of a failure you cannot explain yet. Read `results.json` only if that is not enough.
-If the test is wrong, fix it and run everything again. If the page is wrong, leave the case
-failing: that is the result. Never loosen a case to make it pass.
-Mention problems in the logs of passing cases in the summary.
+Cases run three at a time. Add `--workers=1` if they change the same data. The output shows each failure. Open its screenshot only if you cannot explain it yet, and
+`results.json` only if that is not enough. If the test is wrong, fix it and run everything again. If the page is wrong, leave the case
+failing: that is the result. Never loosen a case to make it pass. Log problems in passing cases go in
+the summary.
 
 ## 4. Explain, then show
 
-Write `.jutsu/tests/<name>/notes.json` in plain words. After a new run, update it, or
-`touch` it if every word is still right. Otherwise the report calls it out of date.
+Write `.jutsu/tests/<name>/notes.json`. After a new run, update it, or `touch` it if every word is
+still right. Otherwise the report calls it out of date.
 
 ```json
-{
-  "title": "Sign-in page",
+{ "title": "Sign-in page",
   "summary": "One or two sentences: what works, and what matters most to fix.",
-  "cases": { "<exact title of a failed case>": "What the user sees, and why it is a problem." }
-}
+  "cases": { "<exact title of a failed case>": "What the user sees, and why it is a problem." } }
 ```
 
-Rebuild with `bash "${CLAUDE_SKILL_DIR}/run.sh" <name> report`. If you have not seen any
-screenshot yet, look at one to be sure the page really loaded. Then open the report: `open` on
-macOS, `xdg-open` on Linux.
+Rebuild with `bash "${CLAUDE_SKILL_DIR}/run.sh" <name> report`. Look at one
+screenshot to be sure the page really loaded, then open the report (`open` or `xdg-open`).
 
-Reply with the result in one line, one line for each failure with the likely cause as
-`path/file:line`, anything not tested, and the path of the report.
+## Answer
+
+```markdown
+**Result:** 5 of 8 cases work.
+**Fix first:** what the user sees (`path/file:line` of the likely cause).
+**Also broken:** the other failures, one line each, the same way.
+**Not tested:** what, and why.
+**Report:** the path.
+```

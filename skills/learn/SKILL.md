@@ -21,8 +21,20 @@ Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unle
    4. One line in jutsu's `RULES.md`, if it is about how the user likes to work.
       When the shared folder is inside `.claude/plugins/`, an update would erase that line, so use
       `~/.claude/CLAUDE.md` instead.
-3. Show at most three proposals, each with the mistake, the fix and where it goes. Wait for
-   approval, then apply only what was approved.
+3. Show at most three proposals, as under "Answer". Wait for approval, then apply only what was
+   approved.
 
 Before adding a rule, look for one to reword or delete. The skills must stay small: `RULES.md`
 under 65 lines, every `SKILL.md` under 100.
+
+## Answer
+
+```markdown
+1. **Mistake:** what went wrong, and where it was seen.
+   **Fix:** the exact rule, or what the test checks.
+   **Goes in:** `path/file`
+
+Which ones should I add?
+```
+
+Nothing worth a rule: say so in one sentence.

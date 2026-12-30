@@ -34,7 +34,22 @@ or your opinion of the work, so that it judges the result and not your reasoning
 - Fix the real ones and rerun the "Done when" checks. Do not send a second agent.
 - If a fix would change the approved plan, stop and tell the user.
 
-If the user typed `/check`, report the confirmed problems and wait. Do not fix them.
+If the user typed `/check`, answer with the confirmed problems and wait. Do not fix them.
+
+## Answer
+
+Only when the user typed `/check`, worst problem first:
+
+```markdown
+**Result:** 2 problems, or no problems found.
+
+1. **<what goes wrong for the user>** (`path/file.ts:line`)
+   - Try: <the exact input or command>
+   - Get: <what happens>, instead of <what should happen>
+
+**Tested:** the situations that were run, in one line.
+**Not tested:** what could not be run, and why.
+```
 
 ## Finish
 
