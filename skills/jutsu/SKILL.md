@@ -19,6 +19,7 @@ reach the phase, not before, and follow it. `/jutsu` is the user's permission to
 - **Empty**: resume the unfinished `.jutsu/*.md` task. Several: list them and ask which. None:
   ask what to do.
 - **A question**: follow `/explain`.
+- **A document to write about something**: follow `/docs`.
 - **A loose idea, with no clear result yet**: follow `/brainstorm`.
 - **A task**: size it.
 

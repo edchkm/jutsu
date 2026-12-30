@@ -21,7 +21,8 @@ for skill in */; do
   echo "linked /$skill"
 done
 
-# /test-web-report has its own copy of Playwright, so projects do not need one.
-cd test-web-report
-npm ci --no-fund --no-audit
-./node_modules/.bin/playwright install --only-shell chromium
+# These have their own packages, so projects do not need them.
+for skill in docs test-web-report; do
+  npm ci --no-fund --no-audit --prefix "$skill"
+done
+./test-web-report/node_modules/.bin/playwright install --only-shell chromium

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionary</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#ffffff, #171c26);
+    --side: light-dark(#edf1f7, #10141c);
+    --line: light-dark(#cfd7e3, #343d4e);
+    --ink: light-dark(#1b2435, #e8ecf4);
+    --soft: light-dark(#536079, #a3aec2);
+    --link: light-dark(#2456c7, #8fb1ff);
+    --mark: light-dark(#ffe9a8, #5a4a14);
+    --warn: light-dark(#fff4d6, #3a3118);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  a { color: var(--link); overflow-wrap: anywhere; }
+  mark { background: var(--mark); color: inherit; border-radius: 2px; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+  .layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); align-items: start; }
+  .side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: var(--side); }
+  .side-top { padding: 24px 20px 14px; }
+  .side h1 { font-size: 1.125rem; font-weight: 600; }
+  .side h1 a { color: inherit; text-decoration: none; }
+  input { width: 100%; margin-top: 12px; padding: 10px 12px; font: inherit; color: inherit; background: var(--page); border: 1px solid var(--soft); border-radius: 6px; }
+  .list { flex: 1; overflow-y: auto; padding: 0 8px 40px; }
+  .list h2 { padding: 0 12px; margin: 20px 0 4px; font-size: 0.9375rem; font-weight: 600; color: var(--soft); }
+  .list ul { list-style: none; }
+  .list a { display: block; padding: 6px 12px; border-radius: 6px; color: inherit; text-decoration: none; line-height: 1.4; }
+  .list a:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
+  .list a[aria-current="page"] { background: var(--page); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+  .found { display: block; color: var(--soft); font-size: 0.875rem; font-weight: 400; overflow-wrap: anywhere; }
+  .words-by-letter li { display: grid; grid-template-columns: 26px minmax(0, 1fr); }
+  .letter { padding: 6px 0 6px 12px; color: var(--soft); line-height: 1.4; }
+  .words-by-letter a { margin-left: 6px; }
+  .nothing { padding: 12px; color: var(--soft); }
+
+  main { padding: 40px 48px 100px; }
+  main:focus { outline: none; }
+  .title { font-size: clamp(1.75rem, 3.5vw, 2.375rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; max-width: 26ch; }
+  .word .title { max-width: none; }
+  .lead { margin-top: 10px; font-size: 1.125rem; color: var(--soft); max-width: 65ch; }
+  .meaning { margin-top: 14px; font-size: 1.25rem; line-height: 1.55; max-width: 60ch; }
+  .meaning::first-letter { text-transform: uppercase; }
+  .from { margin-top: 6px; color: var(--soft); }
+  .warn { margin-top: 18px; padding: 10px 14px; background: var(--warn); border-radius: 6px; max-width: 70ch; }
+
+  .body { margin-top: 28px; max-width: 72ch; }
+  .body > * + * { margin-top: 14px; }
+  .body h2 { font-size: 1.3125rem; font-weight: 600; line-height: 1.3; margin-top: 36px; }
+  .body h3 { font-size: 1.0625rem; font-weight: 600; margin-top: 24px; }
+  .body ul, .body ol { padding-left: 24px; margin-bottom: 0; }
+  .body li + li { margin-top: 6px; }
+  .body code { font: 0.9em/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--side); padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .body pre { background: var(--side); padding: 16px 18px; border-radius: 8px; overflow-x: auto; }
+  .body pre code { background: none; padding: 0; overflow-wrap: normal; }
+  .body blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--line); color: var(--soft); }
+  .body table { display: block; overflow-x: auto; border-collapse: collapse; }
+  .body th, .body td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
+
+  .foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9375rem; max-width: 72ch; }
+  .overview { list-style: none; margin-top: 28px; border-top: 1px solid var(--line); max-width: 72ch; }
+  .overview li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .overview a { font-weight: 600; font-size: 1.0625rem; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; height: auto; }
+    .list { max-height: 40vh; padding-bottom: 16px; }
+    main { padding: 28px 20px 80px; }
+  }
+  @media print { .side { display: none; } .layout { display: block; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" aria-label="Dictionary">
+    <div class="side-top">
+      <h1><a href="#" id="project"></a></h1>
+      <input id="search" type="search" placeholder="Search words and documents" aria-label="Search words and documents" autocomplete="off">
+    </div>
+    <div class="list" id="list"></div>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+  const { project, start, documents } = JSON.parse(document.getElementById('data').textContent)
+  const byId = (id) => document.getElementById(id)
+
+  // Builds an element. Text goes in as text. Only `html` made by build.js goes in as HTML.
+  const el = (tag, { html, ...props } = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props)
+    if (html !== undefined) node.innerHTML = html
+    node.append(...children.filter(Boolean))
+    return node
+  }
+
+  // The same word from several documents becomes one entry.
+  const words = new Map()
+  for (const doc of documents) {
+    for (const { word, meaning } of doc.words) {
+      const key = word.toLowerCase()
+      if (!words.has(key)) words.set(key, { word, meanings: [] })
+      const { meanings } = words.get(key)
+      const same = meanings.find((entry) => entry.meaning === meaning)
+      if (same) same.documents.push(doc)
+      else meanings.push({ meaning, documents: [doc] })
+    }
+  }
+  const sortedWords = [...words.values()].sort((a, b) => a.word.localeCompare(b.word))
+  const plain = (html) => el('div', { html }).textContent
+
+  const docLink = (doc) => `#doc-${doc.name}`
+  const wordLink = (entry) => `#word-${encodeURIComponent(entry.word.toLowerCase())}`
+
+  const highlighted = (text, query) => {
+    const at = query ? text.toLowerCase().indexOf(query) : -1
+    if (at < 0) return [document.createTextNode(text)]
+    return [document.createTextNode(text.slice(0, at)), el('mark', { textContent: text.slice(at, at + query.length) }), document.createTextNode(text.slice(at + query.length))]
+  }
+
+  const snippet = (text, query) => {
+    const at = text.toLowerCase().indexOf(query)
+    if (at < 0) return ''
+    const start = Math.max(0, at - 35)
+    return `${start ? '…' : ''}${text.slice(start, at + query.length + 50)}…`
+  }
+
+  // Best matches first: starts with the search, then has it in the name, then only in the text.
+  const rank = (name, text, query) => {
+    const lower = name.toLowerCase()
+    if (lower.startsWith(query)) return 0
+    if (lower.includes(query)) return 1
+    return text.toLowerCase().includes(query) ? 2 : -1
+  }
+  const search = (items, nameOf, textOf, query) => items
+    .map((item) => ({ item, score: rank(nameOf(item), textOf(item), query) }))
+    .filter(({ score }) => score >= 0)
+    .sort((a, b) => a.score - b.score)
+
+  const markCurrent = () => {
+    for (const link of byId('list').querySelectorAll('a')) {
+      if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'page')
+      else link.removeAttribute('aria-current')
+    }
+  }
+
+  const drawList = () => {
+    const query = byId('search').value.trim().toLowerCase()
+    const parts = []
+    if (query) {
+      const foundWords = search(sortedWords, (entry) => entry.word, (entry) => entry.meanings.map(({ meaning }) => plain(meaning)).join(' '), query)
+      const foundDocs = search(documents, (doc) => doc.title, (doc) => `${doc.summary} ${doc.text}`, query)
+      const result = (href, name, text, score) => el('li', {}, el('a', { href }, ...highlighted(name, query),
+        score === 2 ? el('span', { className: 'found' }, ...highlighted(snippet(text, query), query)) : null))
+      if (foundWords.length) parts.push(el('h2', { textContent: 'Words' }), el('ul', {}, ...foundWords.map(({ item, score }) =>
+        result(wordLink(item), item.word, item.meanings.map(({ meaning }) => plain(meaning)).join(' '), score))))
+      if (foundDocs.length) parts.push(el('h2', { textContent: 'Documents' }), el('ul', {}, ...foundDocs.map(({ item, score }) =>
+        result(docLink(item), item.title, `${item.summary} ${item.text}`, score))))
+      if (!parts.length) parts.push(el('p', { className: 'nothing', textContent: `Nothing about "${query}" yet. Ask for it with /docs ${query}` }))
+    } else {
+      if (documents.length) parts.push(el('h2', { textContent: 'Documents' }), el('ul', {}, ...documents.map((doc) => el('li', {}, el('a', { href: docLink(doc), textContent: doc.title })))))
+      let lastLetter = ''
+      if (sortedWords.length) parts.push(el('h2', { textContent: 'Words' }), el('ul', { className: 'words-by-letter' }, ...sortedWords.map((entry) => {
+        const letter = entry.word[0].toUpperCase()
+        const label = letter === lastLetter ? '' : letter
+        lastLetter = letter
+        return el('li', {}, el('span', { className: 'letter', textContent: label, ariaHidden: 'true' }), el('a', { href: wordLink(entry), textContent: entry.word }))
+      })))
+    }
+    byId('list').replaceChildren(...parts)
+    markCurrent()
+  }
+
+  const documentPage = (doc) => el('article', {},
+    el('h2', { className: 'title', textContent: doc.title }),
+    doc.summary ? el('p', { className: 'lead', textContent: doc.summary }) : null,
+    doc.changed.length ? el('p', { className: 'warn', textContent: `This may be out of date. Changed since it was written: ${doc.changed.join(', ')}. To refresh it, run /docs update ${doc.name}` }) : null,
+    el('div', { className: 'body', html: doc.html }),
+    el('p', { className: 'foot' },
+      `Written ${new Date(doc.written).toLocaleDateString('en-GB', { dateStyle: 'long' })}.`,
+      ...(doc.sources.length ? [' Based on '] : []),
+      ...doc.sources.flatMap((source, i) => [i ? ', ' : '',
+        /^https?:\/\//.test(source) ? el('a', { href: source, textContent: source, target: '_blank', rel: 'noreferrer' }) : source])))
+
+  const wordPage = (entry) => el('article', { className: 'word' },
+    el('h2', { className: 'title', textContent: entry.word }),
+    ...entry.meanings.flatMap(({ meaning, documents: from }) => [
+      el('p', { className: 'meaning', html: meaning }),
+      el('p', { className: 'from' }, 'Read more in ', ...from.flatMap((doc, i) => [i ? ', ' : '', el('a', { href: docLink(doc), textContent: doc.title })])),
+    ]))
+
+  const count = (n, one, many) => `${n} ${n === 1 ? one : many}`
+  const overviewPage = () => el('section', {},
+    el('h2', { className: 'title', textContent: documents.length ? 'All documents' : 'Nothing here yet' }),
+    el('p', { className: 'lead', textContent: documents.length
+      ? `${count(documents.length, 'document', 'documents')} and ${count(sortedWords.length, 'word', 'words')}. Press / to search.`
+      : 'Ask Claude for your first document, for example: /docs how login works' }),
+    documents.length ? el('ul', { className: 'overview' }, ...documents.map((doc) => el('li', {}, el('a', { href: docLink(doc), textContent: doc.title }), el('p', { textContent: doc.summary })))) : null)
+
+  const drawPage = () => {
+    const hash = location.hash
+    const doc = documents.find((item) => docLink(item) === hash)
+    const word = sortedWords.find((entry) => wordLink(entry) === hash)
+    byId('main').replaceChildren(doc ? documentPage(doc) : word ? wordPage(word) : overviewPage())
+    document.title = `${doc?.title ?? word?.word ?? 'Dictionary'} | ${project}`
+    markCurrent()
+  }
+
+  byId('project').textContent = project
+  byId('search').oninput = drawList
+  byId('search').onkeydown = (event) => {
+    if (event.key === 'Enter') byId('list').querySelector('a')?.click()
+    if (event.key === 'Escape') { byId('search').value = ''; drawList() }
+  }
+  document.onkeydown = (event) => {
+    if (event.key !== '/' || event.target === byId('search')) return
+    event.preventDefault()
+    byId('search').focus()
+  }
+  window.onhashchange = () => { drawPage(); scrollTo(0, 0); if (document.activeElement !== byId('search')) byId('main').focus({ preventScroll: true }) }
+  if (start && !location.hash) history.replaceState(null, '', `#doc-${start}`)
+  drawList()
+  drawPage()
+</script>
+</body>
+</html>
