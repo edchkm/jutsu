@@ -30,12 +30,6 @@ const readHeader = (text) => {
   return { header, body: text.slice(match[0].length) }
 }
 
-const readWords = (body) => {
-  const section = body.split(/^## Words[ \t]*$/m)[1]?.split(/^## /m)[0] ?? ''
-  return [...section.matchAll(/^[-*] \*\*(.+?):?\*\*:?\s*(.+(?:\n[ \t]+\S.*)*)/gm)]
-    .map(([, word, meaning]) => ({ word, meaning: marked.parseInline(meaning.replace(/\n\s+/g, ' ')) }))
-}
-
 const isWebsite = (source) => /^https?:\/\//.test(source)
 
 const readDocument = (root, docs, file) => {
@@ -53,7 +47,6 @@ const readDocument = (root, docs, file) => {
       const sourcePath = join(root, source.replace(/:\d+(-\d+)?$/, ''))
       return !existsSync(sourcePath) || statSync(sourcePath).mtime > written
     }),
-    words: readWords(body),
     html: marked.parse(body),
     text: body.replace(/[#*`>|_[\]]/g, ' ').replace(/\s+/g, ' '),
   }

@@ -1,11 +1,11 @@
 ---
 name: docs
-description: Write a short document about any topic you ask and open it in a searchable dictionary in your browser. Empty opens the dictionary.
-argument-hint: "<topic> (empty: open the dictionary)"
+description: Write a short document about any topic you ask and open it in your browser, in a searchable list of your documents. Empty opens the list.
+argument-hint: "<topic> (empty: open the list)"
 disable-model-invocation: true
 ---
 
-# Docs: ask for a topic, read it like a dictionary
+# Docs: ask for a topic, read it in the browser
 
 Topic: $ARGUMENTS
 
@@ -46,16 +46,12 @@ One small example with real values.
 
 ## Watch out
 What people get wrong. Leave out if there is nothing.
-
-## Words
-- **Cent**: the smallest unit of money here. Rp1 is 100 cents.
 ```
 
 - One or two screens. A junior should get it in one read. Change the headings when the topic needs
-  others, but keep "In short" and "Words".
-- **Words**: three to eight terms a junior may not know, each as one line `- **Word**: meaning`.
-  They become dictionary entries. Reuse the meaning when another document already has the word.
-- **sources**: every file and page you used. The dictionary warns when one of those files changes.
+  others, but keep "In short".
+- Explain a hard term in a few words the first time you use it.
+- **sources**: every file and page you used. The page warns when one of those files changes.
 - Link to another document with `[its title](other-name.md)`.
 - Mark guesses as guesses. Never write down passwords, keys, tokens or personal data.
 
