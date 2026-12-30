@@ -1,6 +1,6 @@
 ---
 name: j-shape
-description: Understand a task and write a short plan to approve, without changing code. Runs only when the user types /j-shape.
+description: Plan a task without changing any code. Shows the steps and what else is affected, then waits for your OK.
 argument-hint: "<task>"
 disable-model-invocation: true
 ---

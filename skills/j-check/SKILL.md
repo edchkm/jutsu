@@ -1,6 +1,6 @@
 ---
 name: j-check
-description: Have a fresh agent try to break the current changes and report only proven problems. Runs only when the user types /j-check.
+description: Look for bugs in the current changes with a fresh agent. Reports proven problems, fixes nothing.
 argument-hint: "[task name]"
 disable-model-invocation: true
 ---

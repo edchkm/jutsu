@@ -1,6 +1,6 @@
 ---
 name: j-commit
-description: Commit the current changes with a short title in the project's own style. Runs only when the user types /j-commit.
+description: Commit the current changes with a short title in the project's style. Never pushes.
 argument-hint: "[what to commit]"
 disable-model-invocation: true
 ---

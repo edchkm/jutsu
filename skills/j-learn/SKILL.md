@@ -1,6 +1,6 @@
 ---
 name: j-learn
-description: Turn repeated mistakes and corrections into a test, a lint rule or a one-line rule. Runs only when the user types /j-learn.
+description: Turn a repeated mistake into a test, a lint rule or a short written rule. Waits for your OK.
 argument-hint: "[what went wrong]"
 disable-model-invocation: true
 ---

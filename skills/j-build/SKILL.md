@@ -1,6 +1,6 @@
 ---
 name: j-build
-description: Build an approved jutsu plan in small, proven steps. Runs only when the user types /j-build.
+description: Build an approved plan step by step, then check, commit and recap.
 argument-hint: "[task name]"
 disable-model-invocation: true
 ---

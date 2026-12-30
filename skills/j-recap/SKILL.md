@@ -1,6 +1,6 @@
 ---
 name: j-recap
-description: Sum up what changed in five lines at most, with the diff. Runs only when the user types /j-recap.
+description: Sum up the current changes in five lines, with the diff.
 argument-hint: "[task name]"
 disable-model-invocation: true
 ---

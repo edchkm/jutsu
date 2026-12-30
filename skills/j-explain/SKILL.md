@@ -1,6 +1,6 @@
 ---
 name: j-explain
-description: Explain how or why some code works, in plain words a junior gets in one read. Runs only when the user types /j-explain.
+description: Explain how or why some code works, in plain words. Changes nothing.
 argument-hint: "<question>"
 disable-model-invocation: true
 ---

@@ -1,7 +1,7 @@
 ---
 name: j
-description: Personal software development loop for the user's own projects - understand, plan, build, prove, commit, recap. Runs only when the user types /j.
-argument-hint: "[task] (empty to resume)"
+description: Do a whole coding task - plan it, build it, test it, commit it and recap. Waits for your OK after the plan.
+argument-hint: "<task> (empty: resume)"
 disable-model-invocation: true
 ---
 
