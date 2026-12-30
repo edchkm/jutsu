@@ -1,8 +1,22 @@
+---
+name: jutsu-build
+description: Build an approved jutsu plan in small, proven steps. Runs only when the user types /jutsu-build.
+argument-hint: "[task name]"
+disable-model-invocation: true
+---
+
 # Build: one small step at a time
 
-Normal tasks need `Status: approved` in the task file. Set it when the user approves.
+Task: $ARGUMENTS (empty: the approved task in `.jutsu/`)
 
-Run the diff script's `start` before the first edit. Then, for each step:
+Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
+
+A normal task needs an approved plan in `.jutsu/`. When the user approves, or types `/jutsu-build`
+after seeing the plan, set `Status: approved`. No plan: say so and stop. Tiny tasks that come
+from `/jutsu` need no plan.
+
+Before the first edit, run `diff.sh start <name>` from the shared folder, but not on resume.
+Then, for each step:
 
 1. Make the smallest change that completes the step, following the files under "Follow".
 2. Check it now by running something. Do not save the checks for the end.
@@ -27,4 +41,5 @@ Say what you found and suggest the change to the plan.
    that repeat the code, and new code that an existing helper already covers. If you removed
    anything, run the checks again.
 
-Normal tasks continue with `check.md`. Tiny tasks go to the recap.
+Normal tasks continue with `jutsu-check`. Then `jutsu-commit`, then `jutsu-recap`. Tiny tasks
+skip `jutsu-check`.

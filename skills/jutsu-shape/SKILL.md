@@ -1,4 +1,15 @@
+---
+name: jutsu-shape
+description: Understand a task and write a short plan to approve, without changing code. Runs only when the user types /jutsu-shape.
+argument-hint: "<task>"
+disable-model-invocation: true
+---
+
 # Shape: understand, then plan
+
+Task: $ARGUMENTS
+
+Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
 
 No edits to the project in this phase, except the task file.
 
