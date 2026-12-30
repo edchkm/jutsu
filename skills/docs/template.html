@@ -8,42 +8,42 @@
   __THEME__
 
   mark { background: light-dark(#ffe7a0, #5c4c17); color: inherit; border-radius: 2px; }
-  .side { display: flex; flex-direction: column; padding-bottom: 0; }
-  .search { margin: 16px 0 12px; padding: 0 12px; }
-  input { width: 100%; padding: 9px 12px; font: inherit; color: light-dark(#1b2140, #e8ebf7); background: light-dark(#ffffff, #2c3560); border: 0; border-radius: 6px; }
-  input::placeholder { color: light-dark(#545d80, #b4bee6); }
-  .list { flex: 1; overflow-y: auto; padding-bottom: 40px; }
+  input { width: 100%; margin: 16px 0 12px; padding: 7px 10px; font: inherit; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: 6px; }
+  input::placeholder { color: var(--soft); }
   .list ul { list-style: none; }
-  .found { display: block; color: var(--soft); font-size: 0.875rem; font-weight: 400; overflow-wrap: anywhere; }
-  .side mark { background: #ffe7a0; color: #1b2140; }
-  .nothing { padding: 12px; color: var(--soft); }
+  .found { display: block; color: var(--soft); font-size: 0.8125rem; font-weight: 400; overflow-wrap: anywhere; }
+  .nothing { padding: 8px; color: var(--soft); }
+  .lead { margin-top: 12px; font-size: 1.125rem; color: var(--soft); }
 
-  main { padding: 40px 48px 100px; }
-  .lead { margin-top: 10px; font-size: 1.125rem; color: var(--soft); max-width: 65ch; }
-
-  .warn { margin-top: 18px; }
-  .body { margin-top: 24px; max-width: 70ch; font-size: 1.0625rem; line-height: 1.65; }
-  .in-short > p:first-child { padding: 18px 22px; background: var(--panel); border-radius: 8px; font-size: 1.125rem; }
-  .body > * + * { margin-top: 14px; }
-  .body h2 { font-size: 1.3125rem; font-weight: 600; line-height: 1.3; margin-top: 36px; }
-  .body h3 { font-size: 1.0625rem; font-weight: 600; margin-top: 24px; }
-  .body ul, .body ol { padding-left: 24px; margin-bottom: 0; }
-  .body li + li { margin-top: 6px; }
-  .body code { font: 0.9em/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--panel); padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .body { margin-top: 24px; font-size: 1.0625rem; line-height: 1.65; }
+  .in-short > p:first-child { padding: 16px 20px; background: var(--panel); border-radius: 6px; }
   .in-short > p:first-child code { background: var(--page); }
-  .body pre { background: var(--panel); padding: 16px 18px; border-radius: 8px; overflow-x: auto; }
+  .body > * + * { margin-top: 14px; }
+  .body h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; margin-top: 40px; scroll-margin-top: 24px; }
+  .body h3 { font-size: 1.1875rem; font-weight: 600; margin-top: 28px; }
+  .body ul, .body ol { padding-left: 26px; margin-bottom: 0; }
+  .body li + li, .body li > ul, .body li > ol { margin-top: 4px; }
+  .body code { font: 0.875em/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--panel); padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .body pre { background: var(--panel); padding: 16px 20px; border-radius: 6px; overflow-x: auto; }
   .body pre code { background: none; padding: 0; overflow-wrap: normal; }
   .body blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--line); color: var(--soft); }
-  .body table { display: block; overflow-x: auto; border-collapse: collapse; }
-  .body th, .body td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
+  .body table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 1rem; }
+  .body th, .body td { text-align: left; vertical-align: top; padding: 8px 14px; border: 1px solid var(--line); }
+  .body th { background: var(--panel); font-weight: 600; }
 
-  .foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9375rem; max-width: 72ch; }
-  .overview { list-style: none; margin-top: 28px; border-top: 1px solid var(--line); max-width: 72ch; }
-  .overview li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .overview a { font-weight: 600; font-size: 1.0625rem; }
+  .overview { list-style: none; margin: 28px -12px 0; }
+  .overview a { display: block; padding: 10px 12px; border-radius: 6px; color: inherit; text-decoration: none; }
+  .overview a:hover { background: var(--panel); }
+  .overview b { font-weight: 600; font-size: 1.0625rem; }
+  .overview span { display: block; color: var(--soft); }
 
-  @media (max-width: 860px) {
-    main { padding: 28px 20px 80px; }
+  .outline { display: none; }
+  @media (min-width: 1240px) {
+    .with-outline { display: grid; grid-template-columns: minmax(0, 1fr) 230px; }
+    .outline { display: block; position: sticky; top: 72px; align-self: start; padding: 6px 20px 0 0; font-size: 0.875rem; }
+    .outline p { color: var(--soft); padding: 0 8px 4px; }
+    .outline button { display: block; width: 100%; padding: 4px 8px; border-radius: 5px; line-height: 1.4; color: var(--soft); }
+    .outline button:hover { background: var(--panel); color: var(--ink); }
   }
 </style>
 </head>
@@ -51,9 +51,7 @@
 <div class="layout">
   <nav class="side" aria-label="Documents">
     <h1 class="brand"><a href="#" id="project"></a></h1>
-    <div class="search">
-      <input id="search" type="search" placeholder="Search documents" aria-label="Search documents" autocomplete="off">
-    </div>
+    <input id="search" type="search" placeholder="Search" aria-label="Search documents" autocomplete="off">
     <div class="list" id="list"></div>
   </nav>
   <main id="main" tabindex="-1"></main>
@@ -119,23 +117,49 @@
   // Documents open with "In short", so the summary above it would only say the same thing twice.
   const hasShortAnswer = (doc) => /^<p><strong>In short/i.test(doc.html)
 
-  const documentPage = (doc) => el('article', {},
-    el('h2', { className: 'title', textContent: doc.title }),
-    doc.summary && !hasShortAnswer(doc) ? el('p', { className: 'lead', textContent: doc.summary }) : null,
-    doc.changed.length ? el('p', { className: 'alert warn', textContent: `This may be out of date. Changed since it was written: ${doc.changed.join(', ')}. To refresh it, run /docs update ${doc.name}` }) : null,
-    el('div', { className: `body ${hasShortAnswer(doc) ? 'in-short' : ''}`, html: doc.html }),
-    el('p', { className: 'foot' },
-      `Written ${new Date(doc.written).toLocaleDateString('en-GB', { dateStyle: 'long' })}.`,
-      ...(doc.sources.length ? [' Based on '] : []),
-      ...doc.sources.flatMap((source, i) => [i ? ', ' : '',
-        /^https?:\/\//.test(source) ? el('a', { href: source, textContent: source, target: '_blank', rel: 'noreferrer' }) : source])))
+  const commaList = (items) => items.flatMap((item, i) => [i ? ', ' : '', item])
+  const sourceLink = (source) => /^https?:\/\//.test(source)
+    ? el('a', { href: source, textContent: source, target: '_blank', rel: 'noreferrer' })
+    : source
 
-  const overviewPage = () => el('section', {},
+  // Short facts under the title. Rows with nothing to say are left out.
+  const factsOf = (doc) => {
+    const linkedFrom = documents.filter((other) => other !== doc && other.html.includes(`href="${docLink(doc)}"`))
+    const rows = [
+      ['Written', [new Date(doc.written).toLocaleDateString('en-GB', { dateStyle: 'long' })]],
+      ['Based on', commaList(doc.sources.map(sourceLink))],
+      ['Linked from', commaList(linkedFrom.map((other) => el('a', { href: docLink(other), textContent: other.title })))],
+    ]
+    return el('dl', { className: 'facts' }, ...rows.filter(([, value]) => value.length)
+      .flatMap(([name, value]) => [el('dt', { textContent: name }), el('dd', {}, ...value)]))
+  }
+
+  // Jumps to a heading. Short documents do not need it.
+  const outlineOf = (body) => {
+    const headings = [...body.querySelectorAll('h2')]
+    if (headings.length < 3) return null
+    return el('nav', { className: 'outline', ariaLabel: 'On this page' }, el('p', { textContent: 'On this page' }),
+      ...headings.map((heading) => el('button', { textContent: heading.textContent, onclick: () => heading.scrollIntoView() })))
+  }
+
+  const documentPage = (doc) => {
+    const body = el('div', { className: `body ${hasShortAnswer(doc) ? 'in-short' : ''}`, html: doc.html })
+    return el('div', { className: 'with-outline' },
+      el('article', { className: 'column' },
+        el('h2', { className: 'title', textContent: doc.title }),
+        doc.summary && !hasShortAnswer(doc) ? el('p', { className: 'lead', textContent: doc.summary }) : null,
+        factsOf(doc),
+        doc.changed.length ? el('p', { className: 'callout alert', textContent: `This may be out of date. Changed since it was written: ${doc.changed.join(', ')}. To refresh it, run /docs update ${doc.name}` }) : null,
+        body),
+      outlineOf(body))
+  }
+
+  const overviewPage = () => el('section', { className: 'column' },
     el('h2', { className: 'title', textContent: documents.length ? 'All documents' : 'Nothing here yet' }),
     el('p', { className: 'lead', textContent: documents.length
       ? `${documents.length} ${documents.length === 1 ? 'document' : 'documents'}. Press / to search.`
       : 'Ask Claude for your first document, for example: /docs how login works' }),
-    documents.length ? el('ul', { className: 'overview' }, ...documents.map((doc) => el('li', {}, el('a', { href: docLink(doc), textContent: doc.title }), el('p', { textContent: doc.summary })))) : null)
+    documents.length ? el('ul', { className: 'overview' }, ...documents.map((doc) => el('li', {}, el('a', { href: docLink(doc) }, el('b', { textContent: doc.title }), el('span', { textContent: doc.summary }))))) : null)
 
   const drawPage = () => {
     const hash = location.hash

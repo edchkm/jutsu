@@ -7,36 +7,33 @@
 <style>
   __THEME__
 
-  #summary-link { margin-top: 16px; }
-  .overview { max-width: 940px; padding: 32px 40px 80px; }
-  .summary { margin-top: 14px; font-size: 1.125rem; max-width: 70ch; }
-  .about { margin-top: 14px; color: var(--soft); }
-  .overview h3 { font-size: 1.125rem; font-weight: 600; margin: 40px 0 10px; }
-  .to-fix, .groups { list-style: none; border-top: 1px solid var(--line); }
-  .to-fix li, .groups li { border-bottom: 1px solid var(--line); }
-  .to-fix button { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; width: 100%; padding: 14px 8px; }
+  .overview h3 { font-size: 1.25rem; font-weight: 600; margin: 40px 0 6px; }
+  .to-fix { list-style: none; margin: 0 -12px; }
+  .to-fix button { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 8px; width: 100%; padding: 10px 12px; border-radius: 6px; }
   .to-fix button:hover { background: var(--panel); }
-  .to-fix .name { font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+  .to-fix .name { font-weight: 600; }
   .to-fix .what { grid-column: 2; color: var(--soft); }
-  .groups li { display: flex; justify-content: space-between; gap: 20px; padding: 10px 8px; }
+
+  #summary-link { margin-top: 14px; }
+  .group { margin-top: 14px; }
+  .group summary { padding: 3px 8px; border-radius: 5px; font-size: 0.875rem; }
+  .group summary:hover { background: var(--panel); }
+  .group summary span { float: right; }
 
   .case-link { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
 
   .code { color: var(--soft); font-size: 0.875rem; font-weight: 400; white-space: nowrap; }
-  .side .code { display: block; }
-  .code.after { margin-left: 10px; }
+  .code.after { margin-left: 8px; }
+  .side .code { font-size: 0.8125rem; }
   .case code { background: var(--panel); padding: 2px 6px; border-radius: 4px; }
   .mark { font-weight: 700; }
   .passed { color: var(--pass); }
   .failed { color: var(--alert); }
   .skipped { color: var(--soft); }
 
-  .case { padding: 32px 40px 80px; max-width: 1180px; }
-  .case h2 { font-size: 1.625rem; line-height: 1.25; font-weight: 600; text-wrap: balance; }
-  .case h2:focus { outline: none; }
-  .case h3 { font-size: 1.125rem; font-weight: 600; margin: 36px 0 12px; }
-  .status { margin: 4px 0 24px; color: var(--soft); }
-  .status b { font-weight: 600; }
+  .case { max-width: 960px; }
+  .case h3 { font-size: 1.25rem; font-weight: 600; margin: 40px 0 12px; }
+  .case .compare { margin-top: 24px; }
 
   .compare { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .compare > div { padding: 16px 20px; }
@@ -71,24 +68,21 @@
   .headers { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 4px 16px; font-size: 0.875rem; }
   .headers dt { color: var(--soft); overflow-wrap: anywhere; }
   .headers dd { overflow-wrap: anywhere; }
-  .old { color: var(--soft); margin-top: 14px; }
-  .notice { margin-top: 24px; }
   .logs .step { background: var(--panel); font-weight: 600; }
   .logs .problem { background: var(--alert-bg); }
   .logs .problem .kind { color: var(--alert); font-weight: 600; }
   summary { cursor: pointer; color: var(--soft); }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); padding: 16px; border-radius: 6px; font-size: 0.875rem; }
 
-  dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; border: 0; padding: 20px; background: #0f1326; color: #e8ebf7; }
+  dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; border: 0; padding: 20px; background: #1b1c21; color: #dfe0e7; }
   dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
   dialog img { max-width: 100%; max-height: 100%; margin: auto; min-height: 0; }
   .viewer-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .viewer-bar p { flex: 1; min-width: 200px; }
-  .viewer-bar button { border: 1px solid #5a659c; border-radius: 6px; padding: 7px 14px; }
+  .viewer-bar button { border: 1px solid #5b5d6b; border-radius: 6px; padding: 7px 14px; }
   .viewer-bar button:disabled { opacity: 0.4; cursor: default; }
 
   @media (max-width: 860px) {
-    .case, .overview { padding-left: 20px; padding-right: 20px; }
     .compare { grid-template-columns: 1fr; }
     .logs li { grid-template-columns: 44px minmax(0, 1fr); }
     .logs .text { grid-column: 1 / -1; }
@@ -103,18 +97,15 @@
     <button class="side-link" id="summary-link">Summary</button>
   </nav>
   <main>
-    <section class="overview" id="overview">
+    <section class="overview column" id="overview">
       <h2 class="title" id="verdict" tabindex="-1"></h2>
-      <p class="old" id="old" hidden>The text below was written for an earlier run, so it may be out of date. The results are from this run.</p>
-      <p class="summary" id="summary"></p>
-      <p class="alert notice" id="notice" hidden>This report has detailed request data. Known secrets are hidden, but check the logs for private data before you share it.</p>
-      <p class="about">Tested on <span id="date"></span> at <a id="url"></a></p>
-      <p class="about" id="before" hidden></p>
+      <dl class="facts" id="facts"></dl>
+      <p class="callout alert" id="old" hidden>The text below was written for an earlier run, so it may be out of date. The results are from this run.</p>
+      <p class="callout" id="summary"></p>
+      <p class="callout alert" id="notice" hidden>This report has detailed request data. Known secrets are hidden, but check the logs for private data before you share it.</p>
       <div id="to-fix"></div>
-      <h3>Results by group</h3>
-      <ul class="groups" id="groups"></ul>
     </section>
-    <section class="case" id="case" hidden></section>
+    <section class="case column" id="case" hidden></section>
   </main>
 </div>
 <dialog id="viewer" aria-label="Screenshot">
@@ -205,6 +196,10 @@
 
   const when = (time) => new Date(time).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })
 
+  // Short facts under the title. Rows with nothing to say are left out.
+  const factsOf = (rows) => el('dl', { className: 'facts' }, ...rows.filter(([, value]) => value)
+    .flatMap(([name, value]) => [el('dt', { textContent: name }), el('dd', {}, value)]))
+
   // A link to another case, by its code.
   const caseButton = (code) => {
     const index = data.cases.findIndex((item) => item.code === code)
@@ -231,13 +226,17 @@
         onclick: () => watch(step.at),
       })))
 
-    const heading = el('h2', { textContent: item.title, tabIndex: -1 })
+    const heading = el('h2', { className: 'title', textContent: item.title, tabIndex: -1 })
     byId('case').replaceChildren(...[
       heading,
-      el('p', { className: 'status' },
-        item.code ? `${item.code}: ` : null,
-        el('b', { className: item.status, textContent: `${words[item.status].mark} ${words[item.status].label}` }),
-        ` on ${item.device.toLowerCase()}, took ${plural(Math.max(1, Math.round(item.seconds)), 'second', 'seconds')}${item.fromBefore ? `. Not in the last run, tested on ${when(item.testedAt)}` : ''}`),
+      factsOf([
+        ['Result', el('b', { className: item.status, textContent: `${words[item.status].mark} ${words[item.status].label}` })],
+        ['Code', item.code],
+        ['Device', item.device],
+        ['Took', plural(Math.max(1, Math.round(item.seconds)), 'second', 'seconds')],
+        ['Tested on', item.fromBefore && `${when(item.testedAt)}, not in the last run`],
+        ['Related', item.related?.length ? el('span', {}, ...item.related.flatMap((code, i) => [i ? ', ' : '', caseButton(code)])) : ''],
+      ]),
       el('dl', { className: 'compare' },
         el('div', {}, el('dt', { textContent: 'What should happen' }), el('dd', { textContent: item.expected || 'Not written down.' })),
         el('div', { className: item.status === 'failed' ? 'broken' : '' },
@@ -248,9 +247,8 @@
       video,
       logsOf(item, watch),
       item.code && el('h3', { textContent: 'Run it again' }),
-      item.code && el('p', {}, 'Type ', el('code', { textContent: `/test-web-report ${item.code}` }),
-        ...(item.related?.length ? [' in Claude Code, and add ', el('code', { textContent: 'related' }), ' to include ',
-          ...item.related.flatMap((code, i) => [i ? ', ' : '', caseButton(code)])] : [' in Claude Code']), '.'),
+      item.code && el('p', {}, 'Type ', el('code', { textContent: `/test-web-report ${item.code}` }), ' in Claude Code.',
+        ...(item.related?.length ? [' Add ', el('code', { textContent: 'related' }), ' to run the related cases too.'] : [])),
       item.error
         ? el('details', {},
             el('summary', { textContent: 'Technical details for developers' }),
@@ -308,30 +306,24 @@
   byId('summary').hidden = !data.summary
   byId('old').hidden = !data.notesAreOld || !data.summary
   byId('notice').hidden = !data.detailed
-  byId('date').textContent = when(data.testedAt)
   const before = data.cases.filter((item) => item.fromBefore).length
-  byId('before').textContent = before ? `The last run tested ${data.cases.length - before} of ${data.cases.length} cases. The others show their result from before.` : ''
-  byId('before').hidden = !before
-  byId('url').textContent = data.url
-  if (/^https?:/.test(data.url)) byId('url').href = data.url
+  const address = /^https?:/.test(data.url) ? el('a', { href: data.url, textContent: data.url }) : data.url
+  byId('facts').replaceWith(factsOf([
+    ['Page', address],
+    ['Tested on', when(data.testedAt)],
+    ['Last run', before && `${data.cases.length - before} of ${data.cases.length} cases. The others show their result from before.`],
+  ]))
 
   const groups = new Set(data.cases.map((item) => item.group))
   const links = data.cases.map((item, index) => el('button', { className: 'side-link case-link', onclick: () => showCase(index, true) },
     el('span', { className: `mark ${item.status}`, textContent: words[item.status].mark, ariaLabel: words[item.status].label, role: 'img' }),
-    el('span', {}, item.code ? el('span', { className: 'code', textContent: item.code }) : null, item.title)))
+    el('span', {}, item.title, item.code ? el('span', { className: 'code after', textContent: item.code }) : null)))
   for (const group of groups) {
-    byId('cases').append(el('h2', { textContent: group }), ...links.filter((_, i) => data.cases[i].group === group))
-  }
-
-  for (const group of groups) {
-    const tested = data.cases.filter((item) => item.group === group && item.status !== 'skipped')
-    const working = tested.filter((item) => item.status === 'passed').length
-    byId('groups').append(el('li', {},
-      el('span', { textContent: group }),
-      el('span', {
-        className: working === tested.length ? 'passed' : 'failed',
-        textContent: !tested.length ? 'Not tested' : working === tested.length ? (working === 1 ? 'Works' : `All ${working} work`) : `${working} of ${tested.length} work`,
-      })))
+    const inGroup = data.cases.filter((item) => item.group === group)
+    const working = inGroup.filter((item) => item.status === 'passed').length
+    byId('cases').append(el('details', { className: 'group', open: true },
+      el('summary', {}, group, el('span', { className: inGroup.some((item) => item.status === 'failed') ? 'failed' : '', textContent: `${working}/${inGroup.length}`, title: `${working} of ${inGroup.length} work` })),
+      ...links.filter((_, i) => data.cases[i].group === group)))
   }
 
   if (count('failed')) {

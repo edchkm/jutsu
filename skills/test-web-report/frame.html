@@ -4,19 +4,19 @@
 <title>Browser frame around a screenshot or video</title>
 <style>
   * { box-sizing: border-box; margin: 0; }
-  body { background: #fff; color: #1b2140; font: 15px/1 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  body { background: #fff; color: #25262d; font: 15px/1 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; overflow: hidden; }
   [hidden] { display: none !important; }
-  .address { height: 44px; padding: 7px 12px; background: #dfe3f2; }
+  .address { height: 44px; padding: 7px 12px; background: #e8e8ee; }
   .address p { height: 30px; line-height: 30px; padding: 0 14px; border-radius: 15px; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .page { display: block; }
-  .keys { height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; background: #26336b; color: #b4bee6; overflow: hidden; }
+  .keys { height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; background: #25262d; color: #a2a4b0; overflow: hidden; }
   .keys b { font-weight: 500; margin-right: 4px; }
-  .keys kbd { font: inherit; color: #1b2140; background: #fff; border-radius: 4px; padding: 6px 9px; white-space: nowrap; }
-  .network { height: 172px; background: #fff; border-top: 1px solid #d2d8ea; }
+  .keys kbd { font: inherit; color: #25262d; background: #fff; border-radius: 4px; padding: 6px 9px; white-space: nowrap; }
+  .network { height: 172px; background: #fff; border-top: 1px solid #e3e3ea; }
   .network div { display: grid; grid-template-columns: 70px minmax(0, 1fr) 70px 70px; gap: 10px; height: 28px; align-items: center; padding: 0 14px; border-bottom: 1px solid #e6ebf2; }
-  .network div:first-child { background: #f0f2fa; color: #545d80; }
+  .network div:first-child { background: #f4f4f7; color: #666873; }
   .network span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
-  .network .bad { background: #fdeeea; color: #bd2f1c; }
+  .network .bad { background: #fdf0ed; color: #bd2f1c; }
 </style>
 <div class="address"><p id="address"></p></div>
 <img class="page" id="image" alt="" hidden>

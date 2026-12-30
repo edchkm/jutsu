@@ -1,16 +1,18 @@
-/* The look of every jutsu page. Indigo cloth on the side, plain paper to read on.
+/* The look of every jutsu page: a quiet sidebar and one centered column to read.
    Red (--alert) only ever means "look here". */
-:root, .side [aria-current]:not([aria-current="false"]) {
+:root {
   color-scheme: light dark;
-  --page: light-dark(#ffffff, #171b2d);
-  --panel: light-dark(#f0f2fa, #212741);
-  --line: light-dark(#d2d8ea, #39416a);
-  --ink: light-dark(#1b2140, #e8ebf7);
-  --soft: light-dark(#545d80, #a9b1d0);
+  --page: light-dark(#ffffff, #1b1c21);
+  --side: light-dark(#f7f7f9, #222329);
+  --panel: light-dark(#f4f4f7, #26272e);
+  --active: light-dark(#e8e8ee, #34353f);
+  --line: light-dark(#e3e3ea, #383a45);
+  --ink: light-dark(#25262d, #dfe0e7);
+  --soft: light-dark(#60626d, #a2a4b0);
   --link: light-dark(#3447b0, #a9b6ff);
   --pass: light-dark(#17704a, #63cf9d);
   --alert: light-dark(#bd2f1c, #ff9580);
-  --alert-bg: light-dark(#fdeeea, #3c2229);
+  --alert-bg: light-dark(#fdf0ed, #38252a);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -18,35 +20,37 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 "Av
 h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
 a { color: var(--link); overflow-wrap: anywhere; }
-:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
-.title { font-size: clamp(1.75rem, 3.5vw, 2.375rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; }
+.column { max-width: 800px; margin: 0 auto; padding: 72px 40px 120px; }
+.title { font-size: clamp(1.75rem, 3.5vw, 2.375rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
 .title:focus, main:focus { outline: none; }
-.alert { padding: 12px 16px; border-left: 4px solid var(--alert); background: var(--alert-bg); max-width: 70ch; }
 
-.layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
-.side {
-  --cloth: light-dark(#26336b, #0f1326);
-  --ink: #f1f3fc;
-  --soft: #b4bee6;
-  --link: #ffffff;
-  --pass: #8fe3b8;
-  --alert: #ffa592;
-  position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 20px 40px 12px;
-  color: var(--ink);
-  /* One line of white stitching along the edge. */
-  background: repeating-linear-gradient(#ffffff8c 0 9px, transparent 9px 16px) right 7px top / 1.5px 100% no-repeat var(--cloth);
-}
-.brand { display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
-.brand::before { content: "術" / ""; flex: none; width: 32px; height: 32px; border: 1.5px solid currentColor; border-radius: 5px; font: 600 19px/29px "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; text-align: center; }
+/* Short facts under the title, one per row. */
+.facts { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 16px; margin-top: 20px; font-size: 0.9375rem; }
+.facts dt { color: var(--soft); }
+.facts dd { overflow-wrap: anywhere; }
+
+.callout { margin-top: 24px; padding: 16px 20px; border-radius: 6px; background: var(--panel); }
+.callout.alert { background: var(--alert-bg); box-shadow: inset 3px 0 var(--alert); }
+
+/* The dashed edge is a line of stitching, from the indigo work clothes jutsu's colour comes from. */
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 20px 12px 40px; background: var(--side); font-size: 0.9375rem;
+  border-right: 1.5px dashed light-dark(#bcc3e6, #4a5180); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.brand::before { content: "術" / ""; flex: none; width: 28px; height: 28px; border-radius: 6px; background: #3447b0; color: #ffffff; font: 600 17px/27px "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; text-align: center; }
 .brand a { color: inherit; text-decoration: none; }
-.side h2 { font-size: 0.9375rem; font-weight: 600; color: var(--soft); padding: 0 12px; margin: 24px 0 6px; }
-.side-link { display: block; width: 100%; padding: 8px 12px; border-radius: 6px; line-height: 1.4; color: var(--ink); text-decoration: none; }
-.side-link:hover { background: #ffffff1c; }
-.side-link[aria-current]:not([aria-current="false"]) { background: light-dark(#ffffff, #2c3560); font-weight: 600; }
+.side-link { display: block; width: 100%; padding: 5px 8px; border-radius: 5px; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.side-link + .side-link { margin-top: 1px; }
+.side-link:hover { background: color-mix(in srgb, var(--active) 55%, transparent); }
+.side-link[aria-current]:not([aria-current="false"]) { background: var(--active); font-weight: 600; }
 
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .side { position: static; height: auto; max-height: 45vh; }
+  .side { position: static; height: auto; max-height: 42vh; border-right: 0; border-bottom: 1.5px dashed light-dark(#bcc3e6, #4a5180); }
+  .column { padding: 32px 20px 80px; }
+  .facts { grid-template-columns: 96px minmax(0, 1fr); }
 }
 @media print { .side { display: none; } .layout { display: block; } }
