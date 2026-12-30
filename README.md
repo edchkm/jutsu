@@ -20,3 +20,4 @@ My way of building software with Claude Code: small, readable, one approval.
 - My preferences: `skills/jutsu/RULES.md`. Every command reads it.
 - Install, or after adding a skill: `./install.sh`. The folder name is the command name.
 - Add a skill only for a separate job I have needed at least twice.
+- Changing jutsu itself: read `CONTRIBUTING.md`.
