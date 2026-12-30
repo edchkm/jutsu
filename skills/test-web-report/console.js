@@ -1,7 +1,7 @@
 // Prints short results. Claude reads this output, so every extra line costs money.
 const MAX_BODY = 300
 
-const firstLines = (text) => text.split('\nCall log:')[0].split('\n').filter((line) => line.trim()).slice(0, 6).map((line) => line.trim()).join('\n    ')
+const firstLines = (text) => text.split(/\n\s*Call log:/i)[0].split('\n').filter((line) => line.trim()).slice(0, 6).map((line) => line.trim()).join('\n    ')
 const oneLine = (text) => text.replace(/\s+/g, ' ').slice(0, MAX_BODY)
 
 const problemLines = (item) => [...new Set(item.logs.filter((line) => line.problem).map(({ kind, text, details }) => {

@@ -1,5 +1,5 @@
 ---
-name: j-test
+name: j-test-web-report
 description: Test a web page in a real browser and make an HTML report with screenshots, videos and logs. Fixes nothing.
 argument-hint: "<url or feature> [show keys] [show network] [--detailed-request]"
 disable-model-invocation: true
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 What to test: $ARGUMENTS (empty: the page changed by the current task or uncommitted changes)
 
-Shared folder: `${CLAUDE_SKILL_DIR}/../j`. Read `RULES.md` there first, unless you already have.
+Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
 
 This only reports. Do not change the project's code. Fixing is a job for `/j`.
 

@@ -11,7 +11,7 @@ Request: $ARGUMENTS
 
 Shared folder: `${CLAUDE_SKILL_DIR}`. Read `RULES.md` there first.
 
-Each phase is its own skill, at `${CLAUDE_SKILL_DIR}/../<skill>/SKILL.md`. Read that file when you
+Each phase is its own skill, at `~/.claude/skills/<skill>/SKILL.md`. Read that file when you
 reach the phase, not before, and follow it. `/j` is the user's permission to do so.
 
 ## Route
