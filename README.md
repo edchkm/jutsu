@@ -68,11 +68,13 @@ Every case has a code, so you can point to it later:
 
 ![Test report: 5 of 8 sign-in cases work and 3 need fixing, with the reason for each](images/test-report.png)
 
-**`/docs`** keeps your documents in one searchable page that works offline. Type `/docs` to open it.
+**`/docs`** keeps your documents, from every project, in one searchable page that works offline. Type
+`/docs` to open it.
 
 ![Documents page: a searchable list on the left and a short document about a shopping cart](images/docs.png)
 
-Reports, documents and plans are saved in `.jutsu/` in your project. Git ignores that folder.
+Reports and plans are saved in `.jutsu/` in your project, and git ignores that folder. Documents are
+saved in `~/.jutsu/docs/`, so you can open them from anywhere.
 
 ## Make it yours
 

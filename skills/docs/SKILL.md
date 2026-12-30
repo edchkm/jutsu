@@ -1,8 +1,9 @@
 ---
 name: docs
-description: Write a short document about any topic you ask and open it in your browser, in a searchable list of your documents. Empty opens the list.
+description: Write a short document about any topic you ask and open it in your browser. All documents, from every project, are in one searchable list. Empty opens it.
 argument-hint: "<topic> (empty: open the list)"
 disable-model-invocation: true
+allowed-tools: Read(~/.jutsu/docs/**) Edit(~/.jutsu/docs/**) Bash(bash "${CLAUDE_SKILL_DIR}/open.sh" *) Bash(ls ~/.jutsu/docs/)
 ---
 
 # Docs: ask for a topic, read it in the browser
@@ -11,28 +12,34 @@ Topic: $ARGUMENTS
 
 Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
 
+All documents live in one folder, `~/.jutsu/docs/`, whichever project you are in.
+
 - **Empty**: run `bash "${CLAUDE_SKILL_DIR}/open.sh"`, reply with the path, and stop.
 - **Update or remove a document**: change or delete its file, then go to step 3.
 - **A topic**: start at step 1.
 
-Change nothing in the project outside `.jutsu/docs/`.
+Change nothing in the project.
 
 ## 1. Find out
 
-- Look in `.jutsu/docs/` first. If a document already covers the topic, improve that one.
-- About this project: read the code and follow it far enough to be sure.
+- Look in `~/.jutsu/docs/` first. If a document already covers the topic, for the same project,
+  improve that one.
+- Decide what it is about. **One project**: how its own code or rules work. **General**: true anywhere,
+  such as a tool or an idea, even when you were asked inside a project.
+- About a project: read the code and follow it far enough to be sure.
 - About anything else: look it up, from the official docs first and for the version used here.
 - A very wide topic: write the overview and suggest the next documents. Do not write ten.
 
 ## 2. Write it
 
-Save as `.jutsu/docs/<kebab-case-name>.md` at the project root, or in the current folder when it is
-not a git project:
+Save as `~/.jutsu/docs/<topic>.md`, or `<project>-<topic>.md` when it is about one project, in
+kebab-case:
 
 ```markdown
 ---
 title: How the cart total works
 summary: One plain sentence that answers the topic.
+project: ~/Projects/shop
 sources: src/cart.js, src/money.js
 ---
 
@@ -58,7 +65,8 @@ Follow "Writing" in `RULES.md`. For documents, also:
 - **Examples**: run the code ones when you can.
 - **References**: every online page you used, and only pages you opened. Leave the section out when
   you used none.
-- **sources**: every project file you used. The page warns when one of them changes.
+- **project** and **sources**: the project's folder, and every file in it you used. The page warns when
+  one changes. General documents have neither, and do not mention the project.
 - Link to another document with `[its title](other-name.md)`.
 - Mark guesses as guesses. Never write down passwords, keys, tokens or personal data.
 

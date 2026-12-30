@@ -1,4 +1,5 @@
-// Turns .jutsu/docs/*.md into one page, .jutsu/docs/index.html, that works offline.
+// Turns every document in ~/.jutsu/docs into one page, index.html, that works offline.
+import { homedir } from 'node:os'
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { Marked } from 'marked'
@@ -32,10 +33,12 @@ const readHeader = (text) => {
 
 const isWebsite = (source) => /^https?:\/\//.test(source)
 
-const readDocument = (root, docs, file) => {
+// A document can belong to a project. Then `project` is its folder, and `sources` are files in it.
+const readDocument = (docs, file) => {
   const path = join(docs, file)
   const { header, body } = readHeader(readFileSync(path, 'utf8'))
   const written = statSync(path).mtime
+  const projectFolder = (header.project ?? '').replace(/^~(?=\/)/, homedir()).replace(/\/+$/, '')
   const sources = (header.sources ?? '').split(/,\s+/).filter(Boolean)
   return {
     name: file.replace(/\.md$/, ''),
@@ -43,8 +46,9 @@ const readDocument = (root, docs, file) => {
     summary: header.summary ?? '',
     written: written.toISOString(),
     sources,
-    changed: sources.filter((source) => !isWebsite(source)).filter((source) => {
-      const sourcePath = join(root, source.replace(/:\d+(-\d+)?$/, ''))
+    project: basename(projectFolder),
+    changed: !existsSync(projectFolder) ? [] : sources.filter((source) => !isWebsite(source)).filter((source) => {
+      const sourcePath = join(projectFolder, source.replace(/:\d+(-\d+)?$/, ''))
       return !existsSync(sourcePath) || statSync(sourcePath).mtime > written
     }),
     html: marked.parse(body),
@@ -52,13 +56,12 @@ const readDocument = (root, docs, file) => {
   }
 }
 
-const [root, start = ''] = process.argv.slice(2)
-const docs = join(root, '.jutsu', 'docs')
-const documents = readdirSync(docs).filter((file) => file.endsWith('.md')).map((file) => readDocument(root, docs, file))
+const [docs, start = ''] = process.argv.slice(2)
+const documents = readdirSync(docs).filter((file) => file.endsWith('.md')).map((file) => readDocument(docs, file))
 documents.sort((a, b) => a.title.localeCompare(b.title))
 
 // Escaping "<" keeps the text from closing the script tag it is stored in.
-const json = JSON.stringify({ project: basename(root), start, documents }).replace(/</g, '\\u003c')
+const json = JSON.stringify({ start, documents }).replace(/</g, '\\u003c')
 const template = readFileSync(new URL('./template.html', import.meta.url), 'utf8')
 const theme = readFileSync(new URL('../jutsu/theme.css', import.meta.url), 'utf8')
 writeFileSync(join(docs, 'index.html'), template.replace('__THEME__', () => theme).replace('__DATA__', () => json))
