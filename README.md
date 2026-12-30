@@ -5,7 +5,7 @@ My way of building software with Claude Code: small, readable, one approval.
 | Command | What it does |
 |---|---|
 | `/j <task>` | The whole loop. Empty: resume the unfinished task |
-| `/ideas <idea or plan>` | Explore ideas, pick one, then test it with hard questions |
+| `/brainstorm <idea or plan>` | Explore ideas, pick one, then test it with hard questions |
 | `/shape <task>` | Understand it and write a plan |
 | `/build` | Build the approved plan, step by step |
 | `/check` | A fresh agent tries to break the changes |

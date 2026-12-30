@@ -1,5 +1,5 @@
 ---
-name: ideas
+name: brainstorm
 description: Explore ideas, pick the best one, then test it with hard questions before you build. Changes nothing.
 argument-hint: "<idea, problem or plan>"
 disable-model-invocation: true
