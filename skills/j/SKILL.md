@@ -18,7 +18,6 @@ reach the phase, not before, and follow it. `/j` is the user's permission to do 
 
 - **Empty**: resume the unfinished `.jutsu/*.md` task. Several: list them and ask which. None:
   ask what to do.
-- **A Jira ticket key**: say that Pak Budi handles work tickets, and stop.
 - **A question**: follow `/explain`.
 - **A loose idea, with no clear result yet**: follow `/ideas`.
 - **A task**: size it.
