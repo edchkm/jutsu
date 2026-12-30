@@ -20,6 +20,7 @@ reach the phase, not before, and follow it. `/j` is the user's permission to do 
   ask what to do.
 - **A Jira ticket key**: say that Pak Budi handles work tickets, and stop.
 - **A question**: follow `j-explain`.
+- **A loose idea, with no clear result yet**: follow `j-brainstorm`.
 - **A task**: size it.
 
 ## Size it
