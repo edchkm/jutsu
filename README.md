@@ -13,6 +13,7 @@ My way of building software with Claude Code: small, readable, one approval.
 | `/commit` | Commit with a short title in the project's style |
 | `/recap` | What changed, in five lines, plus the diff |
 | `/explain <question>` | How or why some code works, in plain words |
+| `/cap <claim>` | Is it true? Proof, both sides, then cap or no cap |
 | `/learn` | Turn a repeated mistake into a test or a rule |
 
 - My preferences: `skills/j/RULES.md`. Every command reads it.
