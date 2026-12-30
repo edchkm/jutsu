@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { frameMedia } from './frame.js'
 
 const readJson = (path, fallback) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback)
 
@@ -16,7 +17,12 @@ export const buildReport = (dir) => {
     ...results,
     title: notes.title ?? 'Test report',
     summary: notes.summary ?? '',
-    cases: results.cases.map((item) => ({ ...item, note: notes.cases?.[item.title] ?? '' })),
+    // The rest is already in the pictures, and raw paths would show the user's folders.
+    cases: results.cases.map(({ rawVideo, viewport, addresses, keys, requests, ...item }) => ({
+      ...item,
+      steps: item.steps.map(({ rawScreenshot, ...step }) => step),
+      note: notes.cases?.[item.title] ?? '',
+    })),
   }
   // Escaping "<" keeps page text from closing the script tag it is stored in.
   const json = JSON.stringify(data).replace(/</g, '\\u003c')
@@ -26,4 +32,11 @@ export const buildReport = (dir) => {
   return output
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(`Report: ${buildReport(process.argv[2])}`)
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const dir = process.argv[2]
+  // Only when --show was given: redo the pictures from the last run, without testing again.
+  if (process.env.J_TEST_SHOW !== undefined) {
+    await frameMedia(dir, readJson(join(dir, 'results.json')).cases, process.env.J_TEST_SHOW)
+  }
+  console.log(`Report: ${buildReport(dir)}`)
+}

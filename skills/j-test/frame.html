@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Browser frame around a screenshot or video</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: #1b2435; font: 15px/1 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  [hidden] { display: none !important; }
+  .address { height: 44px; padding: 7px 12px; background: #dde3ec; }
+  .address p { height: 30px; line-height: 30px; padding: 0 14px; border-radius: 15px; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .page { display: block; }
+  .keys { height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; background: #1b2435; color: #a9b4c8; overflow: hidden; }
+  .keys b { font-weight: 500; margin-right: 4px; }
+  .keys kbd { font: inherit; color: #1b2435; background: #fff; border-radius: 4px; padding: 6px 9px; white-space: nowrap; }
+  .network { height: 172px; background: #fff; border-top: 1px solid #cfd7e3; }
+  .network div { display: grid; grid-template-columns: 70px minmax(0, 1fr) 70px 70px; gap: 10px; height: 28px; align-items: center; padding: 0 14px; border-bottom: 1px solid #e6ebf2; }
+  .network div:first-child { background: #edf1f7; color: #536079; }
+  .network span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+  .network .bad { background: #fdeeee; color: #b4232f; }
+</style>
+<div class="address"><p id="address"></p></div>
+<img class="page" id="image" alt="" hidden>
+<video class="page" id="video" muted hidden></video>
+<div class="keys" id="keys" hidden></div>
+<div class="network" id="network" hidden></div>
+<script>
+  const VISIBLE_REQUESTS = 5
+  const KEYS_STAY_SECONDS = 2.5
+  const byId = (id) => document.getElementById(id)
+  let item
+
+  const row = (className, ...cells) => {
+    const node = Object.assign(document.createElement('div'), { className })
+    node.append(...cells.map((textContent) => Object.assign(document.createElement('span'), { textContent })))
+    return node
+  }
+
+  // Leaves out the site's own name, so the useful part fits on a phone too.
+  const shortUrl = (url, address) => {
+    const site = URL.canParse(address) ? new URL(address).origin : ''
+    return site && url.startsWith(`${site}/`) ? url.slice(site.length) : url
+  }
+
+  // Joins single letters into words, so "b", "u", "d", "i" reads as "budi". Enter, End and
+  // shortcuts stay on their own, and so do the dots of a secret field.
+  const joinLetters = (keys) => keys.reduce((words, { text }) => {
+    const last = words.at(-1)
+    const joins = last?.letters && text.length === 1 && (text === '•') === last.text.endsWith('•')
+    if (joins) last.text += text
+    else words.push({ text, letters: text.length === 1 })
+    return words
+  }, [])
+
+  // Draws everything around the page as it was at `now`, with the keys pressed since `keysFrom`.
+  const draw = (now, keysFrom) => {
+    const address = (item.addresses.findLast((entry) => entry.at <= now) ?? item.addresses[0])?.url ?? ''
+    byId('address').textContent = address
+
+    const keys = joinLetters(item.keys.filter((key) => key.at <= now && key.at >= keysFrom)).slice(-8)
+    const label = Object.assign(document.createElement('b'), { textContent: keys.length ? 'Typed' : 'No keys pressed' })
+    byId('keys').replaceChildren(label, ...keys.map((key) => Object.assign(document.createElement('kbd'), { textContent: key.text })))
+
+    const requests = item.requests.filter((request) => request.at <= now)
+    byId('network').replaceChildren(row('', 'Network', `${requests.length} ${requests.length === 1 ? 'request' : 'requests'} so far`, 'Status', 'Time'),
+      ...requests.slice(-VISIBLE_REQUESTS).map((request) => {
+        const done = request.doneAt !== null && request.doneAt <= now
+        const bad = done && (request.status === 'failed' || request.status >= 400)
+        return row(bad ? 'bad' : '', request.method, shortUrl(request.url, address),
+          done ? String(request.status) : 'waiting', done ? `${Math.round((request.doneAt - request.at) * 1000)} ms` : '')
+      }))
+  }
+
+  window.setUp = (data, show) => {
+    item = data
+    byId('keys').hidden = !show.includes('keys')
+    byId('network').hidden = !show.includes('network')
+    for (const id of ['image', 'video']) Object.assign(byId(id), { width: data.viewport.width, height: data.viewport.height })
+  }
+
+  window.showStep = async (step, source) => {
+    byId('video').hidden = true
+    byId('image').hidden = false
+    byId('image').src = source
+    await byId('image').decode()
+    draw(step.shotAt, step.at)
+  }
+
+  window.loadVideo = (source) => new Promise((resolve, reject) => {
+    const video = byId('video')
+    byId('image').hidden = true
+    video.hidden = false
+    video.onloadeddata = () => { draw(0, 0); resolve() }
+    video.onerror = () => reject(new Error('The video could not be read'))
+    video.src = source
+  })
+
+  window.playVideo = () => new Promise((resolve) => {
+    const video = byId('video')
+    const follow = () => {
+      draw(video.currentTime, video.currentTime - KEYS_STAY_SECONDS)
+      if (video.ended) resolve()
+      else requestAnimationFrame(follow)
+    }
+    video.play()
+    follow()
+  })
+</script>
+</html>

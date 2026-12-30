@@ -1,7 +1,7 @@
 ---
 name: j-test
 description: Test a web page in a real browser and make an HTML report with screenshots, video and logs for every case. Runs only when the user types /j-test.
-argument-hint: "<url or feature>"
+argument-hint: "<url or feature> [show keys] [show network]"
 disable-model-invocation: true
 ---
 
@@ -56,6 +56,16 @@ test.describe('Wrong input', () => {
 ## 3. Run
 
 `bash "${CLAUDE_SKILL_DIR}/run.sh" <name> <base url>`
+
+Every screenshot and video gets the address bar above the page. The user can ask for more below it:
+
+- key presses: add `--show=keys` right after the URL
+- network requests, like the browser's Network tab: `--show=network`
+- both: `--show=keys,network`
+
+Asked for after a run? `run.sh <name> report --show=keys,network` redoes the pictures without
+testing again. Secret fields show dots. To show single key presses, type with
+`pressSequentially()`, because `fill()` shows the whole text at once.
 
 Cases run three at a time. Add `--workers=1` if they change the same data.
 

@@ -3,7 +3,7 @@ const MAX_LINES = 300
 const MAX_LENGTH = 1000
 const SECRET_PARAM = /token|key|secret|password|auth|session|signature|code/i
 
-const safeUrl = (address) => {
+export const safeUrl = (address) => {
   if (!URL.canParse(address)) return address
   const url = new URL(address)
   for (const name of new Set(url.searchParams.keys())) {

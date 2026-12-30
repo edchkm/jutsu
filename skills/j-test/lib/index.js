@@ -1,5 +1,6 @@
 // What test files import: Playwright's test, plus `expected` and `step`.
 import { test as base, expect } from '@playwright/test'
+import { recordActivity } from './activity.js'
 import { recordLogs } from './logs.js'
 
 export { expect }
@@ -10,7 +11,8 @@ export const test = base.extend({
     const startedAt = Date.now()
     const secondsIn = () => (Date.now() - startedAt) / 1000
     const logs = recordLogs(page, secondsIn)
-    const story = { expected: '', steps: [], logs: logs.lines }
+    const activity = await recordActivity(page, secondsIn)
+    const story = { expected: '', steps: [], logs: logs.lines, ...activity }
 
     await use({ ...logs, story, secondsIn })
 
@@ -25,7 +27,7 @@ export const test = base.extend({
   step: async ({ page, recorder }, use, testInfo) => {
     const { story, add, secondsIn } = recorder
     await use((title, action) => base.step(title, async () => {
-      const entry = { title, at: secondsIn(), passed: false, screenshot: null }
+      const entry = { title, at: secondsIn(), passed: false, shotAt: null, rawScreenshot: null }
       story.steps.push(entry)
       add('step', `${story.steps.length}. ${title}`)
       try {
@@ -33,7 +35,8 @@ export const test = base.extend({
         entry.passed = true
       } finally {
         const path = testInfo.outputPath(`step-${story.steps.length}.png`)
-        await page.screenshot({ path, timeout: 5000 }).then(() => { entry.screenshot = path }, () => {})
+        await page.screenshot({ path, timeout: 5000 }).then(() => { entry.rawScreenshot = path }, () => {})
+        entry.shotAt = secondsIn()
       }
     }))
   },
