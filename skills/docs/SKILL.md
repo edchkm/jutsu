@@ -33,27 +33,39 @@ not a git project:
 ---
 title: How the cart total works
 summary: One plain sentence that answers the topic.
-sources: src/cart.js, https://example.com/official-page
+sources: src/cart.js, src/money.js
 ---
 
-**In short:** the answer in two or three sentences.
+**In short:** the answer in one to three sentences.
 
 ## How it works
 Short steps, with `path/file.ts:line` for code.
 
 ## Example
-One small example with real values.
+The smallest example that shows it, with real values and the result.
 
 ## Watch out
-What people get wrong. Leave out if there is nothing.
+Only mistakes people really make.
+
+## References
+- [Page title](https://example.com/official-page): what it was used for
 ```
 
-- One or two screens. A junior should get it in one read. Change the headings when the topic needs
-  others, but keep "In short".
-- Explain a hard term in a few words the first time you use it.
-- **sources**: every file and page you used. The page warns when one of those files changes.
+Write it for a junior who has never seen the topic:
+
+- **Short.** Aim for one screen, about 300 words without code. Only "In short" is required: leave out
+  or rename any other section when the topic does not need it.
+- **Plain.** Short sentences, everyday words, one idea at a time. Explain a hard term in a few words
+  the first time you use it.
+- **Examples** where they explain faster than words. Run the code ones when you can.
+- **References**: every online page you used, and only pages you opened. Leave the section out when
+  you used none.
+- **sources**: every project file you used. The page warns when one of them changes.
 - Link to another document with `[its title](other-name.md)`.
 - Mark guesses as guesses. Never write down passwords, keys, tokens or personal data.
+
+Then read it once more as that junior, and cut every sentence they would not miss: background,
+repeats, obvious remarks, side facts. If a step would make them ask "what does that mean?", fix it.
 
 ## 3. Open it
 
