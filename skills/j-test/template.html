@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test report</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#ffffff, #171c26);
+    --side: light-dark(#edf1f7, #10141c);
+    --line: light-dark(#cfd7e3, #343d4e);
+    --ink: light-dark(#1b2435, #e8ecf4);
+    --soft: light-dark(#536079, #a3aec2);
+    --pass: light-dark(#17704a, #63cf9d);
+    --fail: light-dark(#b4232f, #ff8f94);
+    --fail-bg: light-dark(#fdeeee, #3a2027);
+    --focus: light-dark(#2456c7, #8fb1ff);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  a { color: var(--focus); overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .top { padding: 32px 40px 28px; border-bottom: 1px solid var(--line); }
+  .top p { max-width: 75ch; }
+  .verdict { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; margin: 6px 0 10px; text-wrap: balance; }
+  .about { color: var(--soft); }
+  .summary { margin-top: 12px; font-size: 1.125rem; }
+
+  .layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
+  .cases { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); padding: 24px 16px 40px; }
+  .cases h2 { font-size: 0.9375rem; font-weight: 600; color: var(--soft); padding: 0 12px; margin: 24px 0 6px; }
+  .cases h2:first-child { margin-top: 0; }
+  .case-link { display: grid; grid-template-columns: 22px 1fr; gap: 8px; width: 100%; padding: 9px 12px; border-radius: 6px; line-height: 1.35; }
+  .case-link:hover { background: color-mix(in srgb, var(--line) 45%, transparent); }
+  .case-link[aria-current="true"] { background: var(--page); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+
+  .mark { font-weight: 700; }
+  .passed { color: var(--pass); }
+  .failed { color: var(--fail); }
+  .skipped { color: var(--soft); }
+
+  .case { padding: 32px 40px 80px; max-width: 1180px; }
+  .case h2 { font-size: 1.625rem; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+  .case h2:focus { outline: none; }
+  .case h3 { font-size: 1.125rem; font-weight: 600; margin: 36px 0 12px; }
+  .status { margin: 4px 0 24px; color: var(--soft); }
+  .status b { font-weight: 600; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .compare > div { padding: 16px 20px; }
+  .compare > div + div { border-left: 1px solid var(--line); }
+  .compare dt { color: var(--soft); font-size: 0.9375rem; }
+  .compare dd { font-size: 1.0625rem; overflow-wrap: anywhere; }
+  .compare .broken { background: var(--fail-bg); }
+
+  video { display: block; max-width: 100%; max-height: 62vh; background: #000; border-radius: 4px; }
+  .hint { color: var(--soft); margin-top: 8px; font-size: 0.9375rem; }
+
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px 20px; }
+  .steps.phone { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .steps img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  .steps .stopped img { border: 3px solid var(--fail); }
+  .shot { display: block; width: 100%; cursor: zoom-in; }
+  .no-shot { padding: 32px 12px; border: 1px dashed var(--line); color: var(--soft); text-align: center; }
+  .step-title { margin-top: 8px; line-height: 1.4; }
+  .stopped .step-title { color: var(--fail); font-weight: 600; }
+  .jump { color: var(--focus); text-decoration: underline; text-underline-offset: 3px; font-size: 0.9375rem; }
+
+  details { margin-top: 32px; }
+  summary { cursor: pointer; color: var(--soft); }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--side); padding: 16px; border-radius: 6px; font-size: 0.875rem; }
+
+  dialog { width: 100vw; height: 100vh; max-width: none; max-height: none; border: 0; padding: 20px; background: #10141c; color: #e8ecf4; }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+  dialog img { max-width: 100%; max-height: 100%; margin: auto; min-height: 0; }
+  .viewer-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .viewer-bar p { flex: 1; min-width: 200px; }
+  .viewer-bar button { border: 1px solid #55617a; border-radius: 6px; padding: 7px 14px; }
+  .viewer-bar button:disabled { opacity: 0.4; cursor: default; }
+
+  @media (max-width: 860px) {
+    .top, .case { padding-left: 20px; padding-right: 20px; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .cases { position: static; height: auto; padding: 20px 8px; }
+    .compare { grid-template-columns: 1fr; }
+    .compare > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <p id="title"></p>
+  <h1 class="verdict" id="verdict"></h1>
+  <p class="about">Tested on <span id="date"></span> at <a id="url"></a></p>
+  <p class="summary" id="summary"></p>
+</header>
+<div class="layout">
+  <nav class="cases" id="cases" aria-label="Test cases"></nav>
+  <main class="case" id="case"></main>
+</div>
+<dialog id="viewer" aria-label="Screenshot">
+  <div class="viewer-bar">
+    <p id="viewer-title"></p>
+    <button id="previous">Previous</button>
+    <button id="next">Next</button>
+    <button id="close">Close</button>
+  </div>
+  <img id="viewer-image" alt="">
+</dialog>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+  const data = JSON.parse(document.getElementById('data').textContent)
+  const byId = (id) => document.getElementById(id)
+  const words = {
+    passed: { mark: '✓', label: 'Works' },
+    failed: { mark: '✕', label: 'Does not work' },
+    skipped: { mark: '–', label: 'Not tested' },
+  }
+
+  // Builds an element. Text always goes in as text, never as HTML.
+  const el = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props)
+    node.append(...children.filter((child) => child !== null))
+    return node
+  }
+
+  const count = (status) => data.cases.filter((item) => item.status === status).length
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
+
+  const verdict = () => {
+    const tested = data.cases.length - count('skipped')
+    const failed = count('failed')
+    if (!tested) return 'Nothing was tested.'
+    const skipped = count('skipped') ? ` ${plural(count('skipped'), 'case was', 'cases were')} not tested.` : ''
+    if (!failed) return (tested === 1 ? 'The one case tested works.' : `All ${tested} cases work.`) + skipped
+    return `${tested - failed} of ${plural(tested, 'case works', 'cases work')}. ${failed} ${failed === 1 ? 'needs' : 'need'} fixing.${skipped}`
+  }
+
+  const whatHappened = (item) => {
+    if (item.status === 'passed') return item.note || 'Just as expected.'
+    if (item.status === 'skipped') return item.note || 'This case was not tested.'
+    const stopped = item.steps.find((step) => !step.passed)
+    return item.note || (stopped ? `It stopped at "${stopped.title}".` : 'It did not finish.')
+  }
+
+  const showCase = (index, moveFocus) => {
+    const item = data.cases[index]
+    document.querySelectorAll('.case-link').forEach((link, i) => link.setAttribute('aria-current', String(i === index)))
+
+    const video = item.video && el('video', { src: item.video, controls: true, preload: 'metadata', playsInline: true })
+    const steps = item.steps.map((step, i) => el('li', { className: step.passed ? '' : 'stopped' },
+      step.screenshot
+        ? el('button', { className: 'shot', onclick: () => openViewer(item, i) },
+            el('img', { src: step.screenshot, alt: `Screenshot after step ${i + 1}: ${step.title}`, loading: 'lazy' }))
+        : el('div', { className: 'no-shot', textContent: 'No screenshot' }),
+      el('p', { className: 'step-title', textContent: `${i + 1}. ${step.title}${step.passed ? '' : ' (stopped here)'}` }),
+      video && el('button', {
+        className: 'jump',
+        textContent: 'Watch this step',
+        onclick: () => {
+          video.currentTime = step.at
+          video.play()
+          video.scrollIntoView({ block: 'center' })
+        },
+      })))
+
+    const heading = el('h2', { textContent: item.title, tabIndex: -1 })
+    byId('case').replaceChildren(...[
+      heading,
+      el('p', { className: 'status' },
+        el('b', { className: item.status, textContent: `${words[item.status].mark} ${words[item.status].label}` }),
+        ` on ${item.device.toLowerCase()}, took ${plural(Math.max(1, Math.round(item.seconds)), 'second', 'seconds')}`),
+      el('dl', { className: 'compare' },
+        el('div', {}, el('dt', { textContent: 'What should happen' }), el('dd', { textContent: item.expected || 'Not written down.' })),
+        el('div', { className: item.status === 'failed' ? 'broken' : '' },
+          el('dt', { textContent: 'What happened' }), el('dd', { textContent: whatHappened(item) }))),
+      steps.length ? el('h3', { textContent: 'Step by step' }) : null,
+      steps.length ? el('ol', { className: `steps ${item.device === 'Mobile' ? 'phone' : ''}` }, ...steps) : null,
+      video && el('h3', { textContent: 'Video' }),
+      video,
+      item.error || item.pageErrors.length
+        ? el('details', {},
+            el('summary', { textContent: 'Technical details for developers' }),
+            el('pre', { textContent: [item.error, ...new Set(item.pageErrors.map((text) => `Page error: ${text}`))].filter(Boolean).join('\n\n') }))
+        : null,
+    ].filter(Boolean))
+    if (moveFocus) {
+      history.replaceState(null, '', `#case-${index + 1}`)
+      heading.focus({ preventScroll: true })
+      byId('case').scrollIntoView({ block: 'start' })
+    }
+  }
+
+  let viewing = null
+  const openViewer = (item, index) => {
+    const shots = item.steps.map((step, i) => ({ ...step, number: i + 1 })).filter((step) => step.screenshot)
+    viewing = { shots, at: shots.findIndex((shot) => shot.number === index + 1) }
+    drawViewer()
+    byId('viewer').showModal()
+  }
+  const drawViewer = () => {
+    const shot = viewing.shots[viewing.at]
+    byId('viewer-image').src = shot.screenshot
+    byId('viewer-image').alt = `Screenshot after step ${shot.number}: ${shot.title}`
+    byId('viewer-title').textContent = `${shot.number}. ${shot.title}`
+    byId('previous').disabled = viewing.at === 0
+    byId('next').disabled = viewing.at === viewing.shots.length - 1
+  }
+  const move = (by) => {
+    if (!viewing.shots[viewing.at + by]) return
+    viewing.at += by
+    drawViewer()
+  }
+  byId('previous').onclick = () => move(-1)
+  byId('next').onclick = () => move(1)
+  byId('close').onclick = () => byId('viewer').close()
+  byId('viewer').onkeydown = (event) => {
+    if (event.key === 'ArrowLeft') move(-1)
+    if (event.key === 'ArrowRight') move(1)
+  }
+
+  document.title = data.title
+  byId('title').textContent = data.title
+  byId('verdict').textContent = verdict()
+  byId('summary').textContent = data.summary
+  byId('summary').hidden = !data.summary
+  byId('date').textContent = new Date(data.testedAt).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })
+  byId('url').textContent = data.url
+  if (/^https?:/.test(data.url)) byId('url').href = data.url
+
+  const groups = new Set(data.cases.map((item) => item.group))
+  const links = data.cases.map((item, index) => el('button', { className: 'case-link', onclick: () => showCase(index, true) },
+    el('span', { className: `mark ${item.status}`, textContent: words[item.status].mark, ariaLabel: words[item.status].label, role: 'img' }),
+    el('span', { textContent: item.title })))
+  for (const group of groups) {
+    byId('cases').append(el('h2', { textContent: group }), ...links.filter((_, i) => data.cases[i].group === group))
+  }
+
+  const fromLink = Number(location.hash.replace('#case-', '')) - 1
+  const firstFailed = data.cases.findIndex((item) => item.status === 'failed')
+  if (data.cases.length) showCase(data.cases[fromLink] ? fromLink : Math.max(0, firstFailed), false)
+</script>
+</body>
+</html>

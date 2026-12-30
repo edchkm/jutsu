@@ -22,3 +22,8 @@ for skill in */; do
   ln -sfn "$PWD/$skill" "$target/$skill"
   echo "linked /$skill"
 done
+
+# /j-test has its own copy of Playwright, so projects do not need one.
+cd j-test
+npm ci --no-fund --no-audit
+./node_modules/.bin/playwright install --only-shell chromium
