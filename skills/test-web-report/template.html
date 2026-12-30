@@ -93,7 +93,7 @@
 <body>
 <div class="layout">
   <nav class="side" id="cases" aria-label="Report">
-    <h1 class="brand"><span>Jutsu Report <small id="title"></small></span></h1>
+    <h1 class="brand">Jutsu Report</h1>
     <button class="side-link" id="summary-link">Summary</button>
   </nav>
   <main>
@@ -234,7 +234,7 @@
         ['Code', item.code],
         ['Device', item.device],
         ['Took', plural(Math.max(1, Math.round(item.seconds)), 'second', 'seconds')],
-        ['Tested on', item.fromBefore && `${when(item.testedAt)}, not in the last run`],
+        ['Date', item.fromBefore && `${when(item.testedAt)}, not in the last run`],
         ['Related', item.related?.length ? el('span', {}, ...item.related.flatMap((code, i) => [i ? ', ' : '', caseButton(code)])) : ''],
       ]),
       el('dl', { className: 'compare' },
@@ -300,7 +300,6 @@
   }
 
   document.title = `${data.title} | Jutsu Report`
-  byId('title').textContent = data.title
   byId('verdict').textContent = verdict()
   byId('summary').textContent = data.summary
   byId('summary').hidden = !data.summary
@@ -309,8 +308,9 @@
   const before = data.cases.filter((item) => item.fromBefore).length
   const address = /^https?:/.test(data.url) ? el('a', { href: data.url, textContent: data.url }) : data.url
   byId('facts').replaceWith(factsOf([
+    ['Title', data.title],
     ['Page', address],
-    ['Tested on', when(data.testedAt)],
+    ['Date', when(data.testedAt)],
     ['Last run', before && `${data.cases.length - before} of ${data.cases.length} cases. The others show their result from before.`],
   ]))
 

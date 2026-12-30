@@ -50,7 +50,7 @@
 <body>
 <div class="layout">
   <nav class="side" aria-label="Documents">
-    <h1 class="brand"><a href="#">Jutsu Docs <small id="project"></small></a></h1>
+    <h1 class="brand"><a href="#">Jutsu Docs</a></h1>
     <input id="search" type="search" placeholder="Search" aria-label="Search documents" autocomplete="off">
     <div class="list" id="list"></div>
   </nav>
@@ -156,8 +156,10 @@
 
   const overviewPage = () => el('section', { className: 'column' },
     el('h2', { className: 'title', textContent: documents.length ? 'All documents' : 'Nothing here yet' }),
+    el('dl', { className: 'facts' }, el('dt', { textContent: 'Project' }), el('dd', { textContent: project }),
+      el('dt', { textContent: 'Documents' }), el('dd', { textContent: documents.length })),
     el('p', { className: 'lead', textContent: documents.length
-      ? `${documents.length} ${documents.length === 1 ? 'document' : 'documents'}. Press / to search.`
+      ? 'Press / to search.'
       : 'Ask Claude for your first document, for example: /docs how login works' }),
     documents.length ? el('ul', { className: 'overview' }, ...documents.map((doc) => el('li', {}, el('a', { href: docLink(doc) }, el('b', { textContent: doc.title }), el('span', { textContent: doc.summary }))))) : null)
 
@@ -169,7 +171,6 @@
     markCurrent()
   }
 
-  byId('project').textContent = project
   byId('search').oninput = drawList
   byId('search').onkeydown = (event) => {
     if (event.key === 'Enter') byId('list').querySelector('a')?.click()
