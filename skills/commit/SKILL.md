@@ -1,5 +1,5 @@
 ---
-name: j-commit
+name: commit
 description: Commit the current changes with a short title in the project's style. Never pushes.
 argument-hint: "[what to commit]"
 disable-model-invocation: true
@@ -19,7 +19,7 @@ leaves out edits the user already had. If it refuses, leave the work uncommitted
 
 ## The user's own changes
 
-When the user typed `/j-commit` and there is no finished jutsu task left to commit:
+When the user typed `/commit` and there is no finished jutsu task left to commit:
 
 1. Look at `git status` and the diff.
 2. Something is staged: commit exactly that. Nothing staged: stage the changed files by name,

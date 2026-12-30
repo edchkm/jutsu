@@ -1,5 +1,5 @@
 ---
-name: j-recap
+name: recap
 description: Sum up the current changes in five lines, with the diff.
 argument-hint: "[task name]"
 disable-model-invocation: true

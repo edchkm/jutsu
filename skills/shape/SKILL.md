@@ -1,5 +1,5 @@
 ---
-name: j-shape
+name: shape
 description: Plan a task without changing any code. Shows the steps and what else is affected, then waits for your OK.
 argument-hint: "<task>"
 disable-model-invocation: true

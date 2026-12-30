@@ -1,5 +1,5 @@
 ---
-name: j-build
+name: build
 description: Build an approved plan step by step, then check, commit and recap.
 argument-hint: "[task name]"
 disable-model-invocation: true
@@ -11,7 +11,7 @@ Task: $ARGUMENTS (empty: the approved task in `.jutsu/`)
 
 Shared folder: `~/.claude/skills/j`. Read `RULES.md` there first, unless you already have.
 
-A normal task needs an approved plan in `.jutsu/`. When the user approves, or types `/j-build`
+A normal task needs an approved plan in `.jutsu/`. When the user approves, or types `/build`
 after seeing the plan, set `Status: approved`. No plan: say so and stop. Tiny tasks that come
 from `/j` need no plan.
 
@@ -41,5 +41,5 @@ Say what you found and suggest the change to the plan.
    that repeat the code, and new code that an existing helper already covers. If you removed
    anything, run the checks again.
 
-Normal tasks continue with `j-check`. Then `j-commit`, then `j-recap`. Tiny tasks
-skip `j-check`.
+Normal tasks continue with `/check`. Then `/commit`, then `/recap`. Tiny tasks
+skip `/check`.

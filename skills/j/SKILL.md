@@ -19,20 +19,20 @@ reach the phase, not before, and follow it. `/j` is the user's permission to do 
 - **Empty**: resume the unfinished `.jutsu/*.md` task. Several: list them and ask which. None:
   ask what to do.
 - **A Jira ticket key**: say that Pak Budi handles work tickets, and stop.
-- **A question**: follow `j-explain`.
-- **A loose idea, with no clear result yet**: follow `j-brainstorm`.
+- **A question**: follow `/explain`.
+- **A loose idea, with no clear result yet**: follow `/ideas`.
 - **A task**: size it.
 
 ## Size it
 
 - **Tiny**: the change is obvious, in one or two files, with nothing to decide and nothing else
   affected. No plan, no task file:
-  `j-build` → `j-commit` → `j-recap`
+  `/build` → `/commit` → `/recap`
 - **Normal**: everything else:
-  `j-shape` → **wait for approval** → `j-build` → `j-check` → `j-commit` →
-  `j-recap`
+  `/shape` → **wait for approval** → `/build` → `/check` → `/commit` →
+  `/recap`
 
-If a tiny task turns out bigger, stop editing and go to `j-shape`.
+If a tiny task turns out bigger, stop editing and go to `/shape`.
 
 ## Diff script
 

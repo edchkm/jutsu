@@ -1,5 +1,5 @@
 ---
-name: j-explain
+name: explain
 description: Explain how or why some code works, in plain words. Changes nothing.
 argument-hint: "<question>"
 disable-model-invocation: true

@@ -1,5 +1,5 @@
 ---
-name: j-learn
+name: learn
 description: Turn a repeated mistake into a test, a lint rule or a short written rule. Waits for your OK.
 argument-hint: "[what went wrong]"
 disable-model-invocation: true

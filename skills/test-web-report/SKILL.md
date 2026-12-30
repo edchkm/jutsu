@@ -1,5 +1,5 @@
 ---
-name: j-test-web-report
+name: test-web-report
 description: Test a web page in a real browser and make an HTML report with screenshots, videos and logs. Fixes nothing.
 argument-hint: "<url or feature> [show keys] [show network] [--detailed-request]"
 disable-model-invocation: true
