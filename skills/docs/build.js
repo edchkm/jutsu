@@ -60,4 +60,5 @@ documents.sort((a, b) => a.title.localeCompare(b.title))
 // Escaping "<" keeps the text from closing the script tag it is stored in.
 const json = JSON.stringify({ project: basename(root), start, documents }).replace(/</g, '\\u003c')
 const template = readFileSync(new URL('./template.html', import.meta.url), 'utf8')
-writeFileSync(join(docs, 'index.html'), template.replace('__DATA__', () => json))
+const theme = readFileSync(new URL('../jutsu/theme.css', import.meta.url), 'utf8')
+writeFileSync(join(docs, 'index.html'), template.replace('__THEME__', () => theme).replace('__DATA__', () => json))

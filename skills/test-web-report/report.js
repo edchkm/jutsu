@@ -30,8 +30,9 @@ export const buildReport = (dir) => {
   // Escaping "<" keeps page text from closing the script tag it is stored in.
   const json = JSON.stringify(data).replace(/</g, '\\u003c')
   const template = readFileSync(new URL('./template.html', import.meta.url), 'utf8')
+  const theme = readFileSync(new URL('../jutsu/theme.css', import.meta.url), 'utf8')
   const output = join(dir, 'report', 'index.html')
-  writeFileSync(output, template.replace('__DATA__', () => json))
+  writeFileSync(output, template.replace('__THEME__', () => theme).replace('__DATA__', () => json))
   return output
 }
 

@@ -17,6 +17,7 @@ Read this before you add or change a skill.
 | `skills/<name>/SKILL.md` | One skill. The folder name is the command: `skills/shape` is `/shape` |
 | `skills/jutsu/SKILL.md` | The whole loop. It reads the other skills when it reaches them |
 | `skills/jutsu/RULES.md` | Preferences that every skill reads first |
+| `skills/jutsu/theme.css` | The look of every page jutsu makes |
 | `skills/jutsu/diff.sh` | Shows and commits only the changes of the current task |
 | `skills/docs`, `skills/test-web-report` | Skills with their own code |
 | `package.json` | The npm packages of all skills. Exact versions, because Claude Code installs them for the user |
@@ -59,6 +60,17 @@ removes old links.
 - Put exact, repeatable work in a script. Leave judgement to Claude.
 - Scripts print little, because Claude pays to read the output. Errors say what to do next.
 - Use a package only when writing it yourself would clearly be worse.
+
+## Pages
+
+The test report and the documents page share `skills/jutsu/theme.css`. The goal is to read and
+understand quickly, so the content always wins over decoration.
+
+- Indigo sidebar with one stitched line, plain page to read on, and the 術 mark. Add no other decoration.
+- Red (`--alert`) only means "look here": a failure or a warning.
+- Use the theme's colours and classes before writing new ones. Both light and dark must work.
+- The answer comes first on the page. Details come after it, or folded away.
+- One file that opens offline: no web fonts, no CDN.
 
 ## Test it before you commit
 
