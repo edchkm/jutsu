@@ -19,16 +19,32 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
-  h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
   a { color: var(--focus); overflow-wrap: anywhere; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-  .top { padding: 32px 40px 28px; border-bottom: 1px solid var(--line); }
-  .top p { max-width: 75ch; }
-  .verdict { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; margin: 6px 0 10px; text-wrap: balance; }
-  .about { color: var(--soft); }
-  .summary { margin-top: 12px; font-size: 1.125rem; }
+  [hidden] { display: none !important; }
+
+  .top { padding: 24px 40px 0; border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+  .tabs { display: flex; gap: 28px; margin-top: 14px; }
+  .tabs button { padding: 8px 0 10px; color: var(--soft); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+  .overview { max-width: 860px; padding: 44px 40px 80px; }
+  .verdict { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+  .summary { margin-top: 14px; font-size: 1.125rem; max-width: 70ch; }
+  .about { margin-top: 14px; color: var(--soft); }
+  .overview h3 { font-size: 1.125rem; font-weight: 600; margin: 40px 0 10px; }
+  .to-fix, .groups { list-style: none; border-top: 1px solid var(--line); }
+  .to-fix li, .groups li { border-bottom: 1px solid var(--line); }
+  .to-fix button { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; width: 100%; padding: 14px 8px; }
+  .to-fix button:hover { background: var(--side); }
+  .to-fix .name { font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+  .to-fix .what { grid-column: 2; color: var(--soft); }
+  .groups li { display: flex; justify-content: space-between; gap: 20px; padding: 10px 8px; }
 
   .layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
   .cases { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); padding: 24px 16px 40px; }
@@ -71,6 +87,14 @@
   .jump { color: var(--focus); text-decoration: underline; text-underline-offset: 3px; font-size: 0.9375rem; }
 
   details { margin-top: 32px; }
+  .logs { list-style: none; margin-top: 12px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 0.9375rem; }
+  .logs li { display: grid; grid-template-columns: 52px 84px minmax(0, 1fr); gap: 12px; padding: 6px 14px; }
+  .logs li + li { border-top: 1px solid var(--line); }
+  .logs .jump { font-variant-numeric: tabular-nums; }
+  .logs .text { overflow-wrap: anywhere; white-space: pre-wrap; }
+  .logs .step { background: var(--side); font-weight: 600; }
+  .logs .problem { background: var(--fail-bg); }
+  .logs .problem .kind { color: var(--fail); font-weight: 600; }
   summary { cursor: pointer; color: var(--soft); }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--side); padding: 16px; border-radius: 6px; font-size: 0.875rem; }
 
@@ -83,25 +107,38 @@
   .viewer-bar button:disabled { opacity: 0.4; cursor: default; }
 
   @media (max-width: 860px) {
-    .top, .case { padding-left: 20px; padding-right: 20px; }
+    .top, .case, .overview { padding-left: 20px; padding-right: 20px; }
     .layout { grid-template-columns: minmax(0, 1fr); }
     .cases { position: static; height: auto; padding: 20px 8px; }
     .compare { grid-template-columns: 1fr; }
+    .logs li { grid-template-columns: 44px minmax(0, 1fr); }
+    .logs .text { grid-column: 1 / -1; }
     .compare > div + div { border-left: 0; border-top: 1px solid var(--line); }
   }
 </style>
 </head>
 <body>
 <header class="top">
-  <p id="title"></p>
-  <h1 class="verdict" id="verdict"></h1>
-  <p class="about">Tested on <span id="date"></span> at <a id="url"></a></p>
-  <p class="summary" id="summary"></p>
+  <h1 id="title"></h1>
+  <div class="tabs" role="tablist" aria-label="Report">
+    <button role="tab" id="tab-summary" aria-controls="panel-summary">Summary</button>
+    <button role="tab" id="tab-cases" aria-controls="panel-cases">Test cases</button>
+  </div>
 </header>
-<div class="layout">
-  <nav class="cases" id="cases" aria-label="Test cases"></nav>
-  <main class="case" id="case"></main>
-</div>
+<main>
+  <section class="overview" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+    <h2 class="verdict" id="verdict"></h2>
+    <p class="summary" id="summary"></p>
+    <p class="about">Tested on <span id="date"></span> at <a id="url"></a></p>
+    <div id="to-fix"></div>
+    <h3>Results by group</h3>
+    <ul class="groups" id="groups"></ul>
+  </section>
+  <section class="layout" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases">
+    <nav class="cases" id="cases" aria-label="Test cases"></nav>
+    <div class="case" id="case"></div>
+  </section>
+</main>
 <dialog id="viewer" aria-label="Screenshot">
   <div class="viewer-bar">
     <p id="viewer-title"></p>
@@ -119,6 +156,17 @@
     passed: { mark: '✓', label: 'Works' },
     failed: { mark: '✕', label: 'Does not work' },
     skipped: { mark: '–', label: 'Not tested' },
+  }
+
+  const tabs = ['summary', 'cases']
+  const openTab = (name) => {
+    for (const tab of tabs) {
+      const selected = tab === name
+      byId(`tab-${tab}`).setAttribute('aria-selected', String(selected))
+      byId(`tab-${tab}`).tabIndex = selected ? 0 : -1
+      byId(`panel-${tab}`).hidden = !selected
+    }
+    if (name === 'summary') document.querySelector('video')?.pause()
   }
 
   // Builds an element. Text always goes in as text, never as HTML.
@@ -147,11 +195,33 @@
     return item.note || (stopped ? `It stopped at "${stopped.title}".` : 'It did not finish.')
   }
 
+  const kinds = { step: 'Step', console: 'Message', warning: 'Warning', error: 'Error', crash: 'Crash', request: 'Request', note: 'Note' }
+
+  const logsOf = (item, watch) => {
+    if (!item.logs.length) return null
+    const problems = item.logs.filter((line) => line.problem).length
+    const lines = item.logs.map((line) => el('li', { className: line.kind === 'step' ? 'step' : line.problem ? 'problem' : '' },
+      item.video
+        ? el('button', { className: 'jump', textContent: `${line.at.toFixed(1)}s`, title: 'Watch this moment', onclick: () => watch(line.at) })
+        : el('span', { textContent: `${line.at.toFixed(1)}s` }),
+      el('span', { className: 'kind', textContent: kinds[line.kind] }),
+      el('span', { className: 'text', textContent: line.text })))
+    return el('details', { open: item.status === 'failed' },
+      el('summary', { textContent: `Logs (${problems ? plural(problems, 'problem', 'problems') : 'no problems'})` }),
+      el('p', { className: 'hint', textContent: 'What the page did behind the scenes. Click a time to see that moment in the video.' }),
+      el('ol', { className: 'logs' }, ...lines))
+  }
+
   const showCase = (index, moveFocus) => {
     const item = data.cases[index]
     document.querySelectorAll('.case-link').forEach((link, i) => link.setAttribute('aria-current', String(i === index)))
 
     const video = item.video && el('video', { src: item.video, controls: true, preload: 'metadata', playsInline: true })
+    const watch = (seconds) => {
+      video.currentTime = seconds
+      video.play()
+      video.scrollIntoView({ block: 'center' })
+    }
     const steps = item.steps.map((step, i) => el('li', { className: step.passed ? '' : 'stopped' },
       step.screenshot
         ? el('button', { className: 'shot', onclick: () => openViewer(item, i) },
@@ -161,11 +231,7 @@
       video && el('button', {
         className: 'jump',
         textContent: 'Watch this step',
-        onclick: () => {
-          video.currentTime = step.at
-          video.play()
-          video.scrollIntoView({ block: 'center' })
-        },
+        onclick: () => watch(step.at),
       })))
 
     const heading = el('h2', { textContent: item.title, tabIndex: -1 })
@@ -182,10 +248,11 @@
       steps.length ? el('ol', { className: `steps ${item.device === 'Mobile' ? 'phone' : ''}` }, ...steps) : null,
       video && el('h3', { textContent: 'Video' }),
       video,
-      item.error || item.pageErrors.length
+      logsOf(item, watch),
+      item.error
         ? el('details', {},
             el('summary', { textContent: 'Technical details for developers' }),
-            el('pre', { textContent: [item.error, ...new Set(item.pageErrors.map((text) => `Page error: ${text}`))].filter(Boolean).join('\n\n') }))
+            el('pre', { textContent: item.error }))
         : null,
     ].filter(Boolean))
     if (moveFocus) {
@@ -240,9 +307,41 @@
     byId('cases').append(el('h2', { textContent: group }), ...links.filter((_, i) => data.cases[i].group === group))
   }
 
+  for (const group of groups) {
+    const tested = data.cases.filter((item) => item.group === group && item.status !== 'skipped')
+    const working = tested.filter((item) => item.status === 'passed').length
+    byId('groups').append(el('li', {},
+      el('span', { textContent: group }),
+      el('span', {
+        className: working === tested.length ? 'passed' : 'failed',
+        textContent: !tested.length ? 'Not tested' : working === tested.length ? (working === 1 ? 'Works' : `All ${working} work`) : `${working} of ${tested.length} work`,
+      })))
+  }
+
+  if (count('failed')) {
+    byId('to-fix').append(
+      el('h3', { textContent: 'What needs fixing' }),
+      el('ul', { className: 'to-fix' }, ...data.cases.map((item, index) => item.status !== 'failed' ? null : el('li', {},
+        el('button', { onclick: () => { openTab('cases'); showCase(index, true) } },
+          el('span', { className: 'mark failed', textContent: words.failed.mark, ariaHidden: 'true' }),
+          el('span', { className: 'name', textContent: item.title }),
+          el('span', { className: 'what', textContent: whatHappened(item) }))))))
+  }
+
+  for (const tab of tabs) {
+    byId(`tab-${tab}`).onclick = () => openTab(tab)
+    byId(`tab-${tab}`).onkeydown = (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+      const other = tabs.find((name) => name !== tab)
+      openTab(other)
+      byId(`tab-${other}`).focus()
+    }
+  }
+
   const fromLink = Number(location.hash.replace('#case-', '')) - 1
   const firstFailed = data.cases.findIndex((item) => item.status === 'failed')
   if (data.cases.length) showCase(data.cases[fromLink] ? fromLink : Math.max(0, firstFailed), false)
+  openTab(data.cases[fromLink] ? 'cases' : 'summary')
 </script>
 </body>
 </html>

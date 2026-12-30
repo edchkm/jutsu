@@ -1,6 +1,6 @@
 ---
 name: j-test
-description: Test a web page in a real browser and make an HTML report with a screenshot per step and a video per case. Runs only when the user types /j-test.
+description: Test a web page in a real browser and make an HTML report with screenshots, video and logs for every case. Runs only when the user types /j-test.
 argument-hint: "<url or feature>"
 disable-model-invocation: true
 ---
@@ -59,9 +59,11 @@ test.describe('Wrong input', () => {
 
 Cases run three at a time. Add `--workers=1` if they change the same data.
 
-For each failure, look at its screenshot. If the test is wrong, fix the test and run everything
+For each failure, look at its screenshot and its `logs` in `results.json`. If the test is wrong, fix the test and run everything
 again. If the page is wrong, leave the case failing: that is the result. Never loosen a case to
 make it pass.
+
+A passing case whose logs have a `problem` is worth a mention in the summary.
 
 ## 4. Explain, then show
 

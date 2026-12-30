@@ -8,7 +8,7 @@ My way of building software with Claude Code: small, readable, one approval.
 | `/j-shape <task>` | Understand it and write a plan |
 | `/j-build` | Build the approved plan, step by step |
 | `/j-check` | A fresh agent tries to break the changes |
-| `/j-test <url or feature>` | Test a page in a real browser, with an HTML report of screenshots and videos |
+| `/j-test <url or feature>` | Test a page in a real browser, with an HTML report of screenshots, videos and logs |
 | `/j-commit` | Commit with a short title in the project's style |
 | `/j-recap` | What changed, in five lines, plus the diff |
 | `/j-explain <question>` | How or why some code works, in plain words |

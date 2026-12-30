@@ -1,33 +1,33 @@
 // What test files import: Playwright's test, plus `expected` and `step`.
 import { test as base, expect } from '@playwright/test'
+import { recordLogs } from './logs.js'
 
 export { expect }
 
 export const test = base.extend({
-  // Screenshots, timings and page errors for one case. The reporter reads them.
-  story: async ({ page }, use, testInfo) => {
+  // Screenshots, timings and logs for one case. The reporter reads them.
+  recorder: async ({ page }, use, testInfo) => {
     const startedAt = Date.now()
-    const story = { expected: '', steps: [], pageErrors: [] }
-    story.secondsIn = () => (Date.now() - startedAt) / 1000
-    page.on('pageerror', (error) => story.pageErrors.push(error.message))
-    page.on('response', (response) => {
-      if (response.status() >= 500) story.pageErrors.push(`${response.status()} from ${response.url()}`)
-    })
+    const secondsIn = () => (Date.now() - startedAt) / 1000
+    const logs = recordLogs(page, secondsIn)
+    const story = { expected: '', steps: [], logs: logs.lines }
 
-    await use(story)
+    await use({ ...logs, story, secondsIn })
 
     await page.waitForTimeout(600).catch(() => {}) // hold the last frame of the video
     await testInfo.attach('story', { body: JSON.stringify(story), contentType: 'application/json' })
   },
 
-  expected: async ({ story }, use) => {
-    await use((text) => { story.expected = text })
+  expected: async ({ recorder }, use) => {
+    await use((text) => { recorder.story.expected = text })
   },
 
-  step: async ({ page, story }, use, testInfo) => {
+  step: async ({ page, recorder }, use, testInfo) => {
+    const { story, add, secondsIn } = recorder
     await use((title, action) => base.step(title, async () => {
-      const entry = { title, at: story.secondsIn(), passed: false, screenshot: null }
+      const entry = { title, at: secondsIn(), passed: false, screenshot: null }
       story.steps.push(entry)
+      add('step', `${story.steps.length}. ${title}`)
       try {
         await action()
         entry.passed = true

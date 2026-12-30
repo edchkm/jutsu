@@ -7,15 +7,19 @@ const plainText = (text = '') => text.replace(/\u001b\[[0-9;]*m/g, '')
 
 const hidePassword = (text) => {
   const password = process.env.TEST_PASSWORD
-  return password ? text.replaceAll(password, '[password]') : text
+  if (!password) return text
+  return text.replaceAll(password, '[password]').replaceAll(encodeURIComponent(password), '[password]')
 }
+
+const SHOWN_TEXT = ['expected', 'title', 'text']
+const readStory = (json) => JSON.parse(json, (key, value) => (SHOWN_TEXT.includes(key) ? hidePassword(value) : value))
 
 export default class Reporter {
   cases = []
 
   onTestEnd(test, result) {
     const attachment = (name) => result.attachments.find((item) => item.name === name)
-    const story = JSON.parse(attachment('story')?.body?.toString() ?? '{"expected":"","steps":[],"pageErrors":[]}')
+    const story = readStory(attachment('story')?.body?.toString() ?? '{"expected":"","steps":[],"logs":[]}')
     this.cases.push({
       file: test.location.file,
       line: test.location.line,
