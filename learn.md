@@ -1,0 +1,15 @@
+# Learn: stop a mistake from coming back
+
+1. Look through this conversation and the logs in `.jutsu/*.md` for corrections the user
+   made and mistakes that happened more than once. One odd case is not a pattern, unless the
+   user asks for a rule about it.
+2. For each, pick the first option that would work:
+   1. A type or structure that makes the mistake impossible.
+   2. A lint rule or test in the project.
+   3. One line in the project's CLAUDE.md or AGENTS.md, if it is about that project.
+   4. One line in jutsu's `RULES.md`, if it is about how the user likes to work.
+3. Show at most three proposals, each with the mistake, the fix and where it goes. Wait for
+   approval, then apply only what was approved.
+
+Before adding a rule, look for one to reword or delete. The skill must stay small: `RULES.md`
+under 50 lines, every other file under 80.

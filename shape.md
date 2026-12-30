@@ -1,0 +1,52 @@
+# Shape: understand, then plan
+
+No edits to the project in this phase, except the task file.
+
+1. **Read.** Trace the code the task touches. Find the similar files that `RULES.md` asks
+   for. Find how the project is run and tested.
+2. **Ask.** If something that changes the result is still unclear, ask everything in one
+   batch. If nothing is, ask nothing.
+3. **Pick the type.** Its first step comes before all other steps:
+
+   | Type | First step |
+   |---|---|
+   | bug | Reproduce it: the exact input and the wrong output. |
+   | feature | Sketch the shape: data, function signatures, where each part lives. |
+   | refactor | Pin today's behaviour with a check that must pass before and after. |
+   | perf | Measure it: the command, today's number, the target. |
+
+4. **Write** `.jutsu/<name>.md`. If `.jutsu/` is new, first create `.jutsu/.gitignore`
+   containing `*`, so git ignores the folder.
+5. **Show the plan** in chat, about 20 lines at most, and wait for approval. On changes,
+   update the file and show only what changed.
+
+## Task file
+
+```markdown
+# <short title>
+
+Status: draft        <!-- draft, approved, done or stuck -->
+Type: bug
+
+## Goal
+<what will be true for the user, in one or two lines>
+
+## Done when
+- [ ] <a check someone can run, and the result to expect>
+
+## Follow
+- `path/file.ts`: <the pattern to copy from it>
+
+## Steps
+- [ ] 1. <first step for the type>
+- [ ] 2. <change> in `path/file.ts`
+
+## Not touching
+- <related things that stay as they are>
+
+## Log
+- <assumptions, surprises, failed tries: one line each>
+```
+
+"Done when" must be about real behaviour, such as a request and its response or a screen
+and what it shows. "The code compiles" does not count.
