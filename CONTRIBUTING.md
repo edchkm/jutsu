@@ -21,6 +21,7 @@ Read this before you add or change a skill.
 | `skills/docs`, `skills/test-web-report` | Skills with their own code |
 | `package.json` | The npm packages of all skills. Exact versions, because Claude Code installs them for the user |
 | `.claude-plugin/` | Makes this repo a plugin, and the place to install it from |
+| `images/` | Pictures for the README. Use sample data only |
 | `install.sh` | Only for working on jutsu: links the skills into `~/.claude/skills`, so edits work right away |
 
 In the projects where jutsu is used, everything it saves goes in `.jutsu/`, which git ignores.
@@ -42,7 +43,7 @@ People install jutsu as a plugin. That sets three limits:
    - `argument-hint`: what to type, and what happens when it is empty.
    - `disable-model-invocation: true`: it runs only when someone types it.
    - The "Shared folder" line, so it reads `RULES.md`.
-3. Add a row to the table in `README.md`.
+3. Add a row to the right table in `README.md`.
 4. If the loop should use it, add it to `skills/jutsu/SKILL.md`.
 5. Run `./install.sh`, then open a new Claude Code session.
 
