@@ -12,7 +12,7 @@ or your opinion of the work, so that it judges the result and not your reasoning
 
 > Try to break this change. First, from the goal alone, write down three to five situations a
 > real user would hit, including one with bad or empty input. Then read the diff and run them.
-> Also look for: code that ignores the pattern in the similar files, a new helper that
+> Also look for: places elsewhere in the project that needed updating and were missed, code that ignores the pattern in the similar files, a new helper that
 > duplicates an existing one, and edits the goal did not need. Do not edit project files, and
 > do not touch real data or outside services. Report only problems you can show, each with
 > file and line, what you ran and what happened. "No problems" is a good answer.

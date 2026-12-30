@@ -25,7 +25,8 @@ when you reach that phase.
 
 ## Size it
 
-- **Tiny**: the change is obvious, in one or two files, with nothing to decide. No plan, no
+- **Tiny**: the change is obvious, in one or two files, with nothing to decide and
+  nothing else affected. No plan, no
   task file. Follow `build.md`, then recap.
 - **Normal**: everything else. Follow `shape.md`, **wait for approval**, then `build.md`,
   `check.md`, recap.

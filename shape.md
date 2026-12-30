@@ -3,9 +3,10 @@
 No edits to the project in this phase, except the task file.
 
 1. **Read.** Trace the code the task touches. Find the similar files that `RULES.md` asks
-   for. Find how the project is run and tested.
+   for. Find how the project is run and tested. Search for everything the change affects, as
+   "Impact" in `RULES.md` says.
 2. **Ask.** If something that changes the result is still unclear, ask everything in one
-   batch. If nothing is, ask nothing.
+   batch, architecture choices included. If nothing is, ask nothing.
 3. **Pick the type.** Its first step comes before all other steps:
 
    | Type | First step |
@@ -40,6 +41,9 @@ Type: bug
 ## Steps
 - [ ] 1. <first step for the type>
 - [ ] 2. <change> in `path/file.ts`
+
+## Also affected
+- `path/other.ts`: <what must change with it, or why it is fine as it is>
 
 ## Not touching
 - <related things that stay as they are>

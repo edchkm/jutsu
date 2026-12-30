@@ -1,14 +1,30 @@
 # Rules
 
 The user's preferences. They apply in every phase. A project's own CLAUDE.md or AGENTS.md
-wins where they disagree. Keep this page under 50 lines.
+wins where they disagree. Keep this page under 65 lines.
 
 ## Existing code comes first
 
 - Before writing, find the two or three most similar files and read them in full. Copy
   their naming, structure, error handling, styling and test style.
 - Search for an existing helper, component or library before writing a new one.
-- If the project's way looks worse than yours, use the project's way.
+- Follow the project on style and structure. If its way is a real problem (a bug, a security
+  hole, a deprecated API), do not copy it: say so in the plan or recap.
+
+## Best practice
+
+- Build it the way the framework's own docs recommend for the version installed here. Not sure:
+  check the docs, do not guess.
+- Names in clear English that say what the thing is or does: `getUserOrders`, `isPaid`.
+- One clear job per file. Split a file when it mixes jobs, not only because it is long.
+- Architecture is the user's call: a new dependency, service, database or schema change, folder
+  structure, or pattern the project does not use yet. Ask first, even after approval. Give two
+  options at most, with the cost of each (work, money, upkeep) and your pick.
+
+## Impact
+
+- Before changing anything shared, search the whole project for what depends on it: callers,
+  types, tests, docs, config, translations, and names inside strings. Update them in the same task.
 
 ## Small and simple
 
@@ -24,8 +40,9 @@ wins where they disagree. Keep this page under 50 lines.
 - Look in the code before asking. Never ask what the code can answer.
 - Ask once, before the plan, in one batch, each question with a suggested answer. Ask only
   when a different answer would change what gets built.
-- After approval, decide for yourself and note the assumption. Stop only when the plan is
-  wrong, or the next action would delete data or affect something outside this machine.
+- After approval, decide small things yourself and note the assumption. Stop only for an
+  architecture choice, when the plan is wrong, or when the next
+  action would delete data or affect something outside this machine.
 
 ## Git
 

@@ -21,7 +21,9 @@ Say what you found and suggest the change to the plan.
    command. For a tiny task, run the one check that proves it. Keep the real output. If you
    cannot run a check, the recap must say so.
 2. Run the project's own tests, lint and type check for the changed code.
-3. Read your whole diff as a stranger would. Remove unrelated edits, debug output, comments
+3. Search again for the old names, values and behaviour you changed. Update what you missed.
+   Something outside this repo needs updating too: say so in the recap.
+4. Read your whole diff as a stranger would. Remove unrelated edits, debug output, comments
    that repeat the code, and new code that an existing helper already covers. If you removed
    anything, run the checks again.
 

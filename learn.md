@@ -12,4 +12,4 @@
    approval, then apply only what was approved.
 
 Before adding a rule, look for one to reword or delete. The skill must stay small: `RULES.md`
-under 50 lines, every other file under 80.
+under 65 lines, every other file under 80.
