@@ -1,6 +1,6 @@
 ---
-name: jutsu-commit
-description: Commit the current changes with a short title in the project's own style. Runs only when the user types /jutsu-commit.
+name: j-commit
+description: Commit the current changes with a short title in the project's own style. Runs only when the user types /j-commit.
 argument-hint: "[what to commit]"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 What: $ARGUMENTS (empty: decide as below)
 
-Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../j`. Read `RULES.md` there first, unless you already have.
 Write the title as "Git" in `RULES.md` says.
 
 ## Work done by jutsu
@@ -19,7 +19,7 @@ leaves out edits the user already had. If it refuses, leave the work uncommitted
 
 ## The user's own changes
 
-When the user typed `/jutsu-commit` and there is no finished jutsu task left to commit:
+When the user typed `/j-commit` and there is no finished jutsu task left to commit:
 
 1. Look at `git status` and the diff.
 2. Something is staged: commit exactly that. Nothing staged: stage the changed files by name,

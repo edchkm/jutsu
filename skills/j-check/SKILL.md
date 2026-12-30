@@ -1,6 +1,6 @@
 ---
-name: jutsu-check
-description: Have a fresh agent try to break the current changes and report only proven problems. Runs only when the user types /jutsu-check.
+name: j-check
+description: Have a fresh agent try to break the current changes and report only proven problems. Runs only when the user types /j-check.
 argument-hint: "[task name]"
 disable-model-invocation: true
 ---
@@ -9,11 +9,11 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS (empty: the current task, or the uncommitted changes if there is none)
 
-Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../j`. Read `RULES.md` there first, unless you already have.
 
 Use a fresh agent when the change spans more than three files, or touches login,
-permissions, money, stored data or a public API, or when the user typed `/jutsu-check`.
-Otherwise the self-check in `jutsu-build` is enough: go to Finish.
+permissions, money, stored data or a public API, or when the user typed `/j-check`.
+Otherwise the self-check in `j-build` is enough: go to Finish.
 
 ## Send one agent
 
@@ -34,8 +34,8 @@ or your opinion of the work, so that it judges the result and not your reasoning
 - Fix the real ones and rerun the "Done when" checks. Do not send a second agent.
 - If a fix would change the approved plan, stop and tell the user.
 
-If the user typed `/jutsu-check`, report the confirmed problems and wait. Do not fix them.
+If the user typed `/j-check`, report the confirmed problems and wait. Do not fix them.
 
 ## Finish
 
-In the loop: tick "Done when", set `Status: done`, and carry on with `jutsu-commit`.
+In the loop: tick "Done when", set `Status: done`, and carry on with `j-commit`.

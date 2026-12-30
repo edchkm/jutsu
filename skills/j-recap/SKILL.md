@@ -1,6 +1,6 @@
 ---
-name: jutsu-recap
-description: Sum up what changed in five lines at most, with the diff. Runs only when the user types /jutsu-recap.
+name: j-recap
+description: Sum up what changed in five lines at most, with the diff. Runs only when the user types /j-recap.
 argument-hint: "[task name]"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS (empty: the current task, or the uncommitted changes, or the last commit)
 
-Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../j`. Read `RULES.md` there first, unless you already have.
 
 Five lines at most, then the diff:
 

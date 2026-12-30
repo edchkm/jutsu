@@ -4,6 +4,15 @@ set -euo pipefail
 cd "$(dirname "$0")/skills"
 target="$HOME/.claude/skills"
 mkdir -p "$target"
+
+# Remove links to skills that were renamed or deleted here.
+for link in "$target"/*; do
+  if [[ -L $link && ! -e $link && $(readlink "$link") == "$PWD"/* ]]; then
+    rm "$link"
+    echo "removed old /$(basename "$link")"
+  fi
+done
+
 for skill in */; do
   skill=${skill%/}
   if [[ -e $target/$skill && ! -L $target/$skill ]]; then

@@ -1,6 +1,6 @@
 ---
-name: jutsu-build
-description: Build an approved jutsu plan in small, proven steps. Runs only when the user types /jutsu-build.
+name: j-build
+description: Build an approved jutsu plan in small, proven steps. Runs only when the user types /j-build.
 argument-hint: "[task name]"
 disable-model-invocation: true
 ---
@@ -9,11 +9,11 @@ disable-model-invocation: true
 
 Task: $ARGUMENTS (empty: the approved task in `.jutsu/`)
 
-Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../j`. Read `RULES.md` there first, unless you already have.
 
-A normal task needs an approved plan in `.jutsu/`. When the user approves, or types `/jutsu-build`
+A normal task needs an approved plan in `.jutsu/`. When the user approves, or types `/j-build`
 after seeing the plan, set `Status: approved`. No plan: say so and stop. Tiny tasks that come
-from `/jutsu` need no plan.
+from `/j` need no plan.
 
 Before the first edit, run `diff.sh start <name>` from the shared folder, but not on resume.
 Then, for each step:
@@ -41,5 +41,5 @@ Say what you found and suggest the change to the plan.
    that repeat the code, and new code that an existing helper already covers. If you removed
    anything, run the checks again.
 
-Normal tasks continue with `jutsu-check`. Then `jutsu-commit`, then `jutsu-recap`. Tiny tasks
-skip `jutsu-check`.
+Normal tasks continue with `j-check`. Then `j-commit`, then `j-recap`. Tiny tasks
+skip `j-check`.

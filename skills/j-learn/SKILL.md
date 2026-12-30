@@ -1,6 +1,6 @@
 ---
-name: jutsu-learn
-description: Turn repeated mistakes and corrections into a test, a lint rule or a one-line rule. Runs only when the user types /jutsu-learn.
+name: j-learn
+description: Turn repeated mistakes and corrections into a test, a lint rule or a one-line rule. Runs only when the user types /j-learn.
 argument-hint: "[what went wrong]"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 About: $ARGUMENTS (empty: this whole conversation)
 
-Shared folder: `${CLAUDE_SKILL_DIR}/../jutsu`. Read `RULES.md` there first, unless you already have.
+Shared folder: `${CLAUDE_SKILL_DIR}/../j`. Read `RULES.md` there first, unless you already have.
 
 1. Look through this conversation and the logs in `.jutsu/*.md` for corrections the user
    made and mistakes that happened more than once. One odd case is not a pattern, unless the

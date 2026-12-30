@@ -1,6 +1,6 @@
 ---
-name: jutsu
-description: Personal software development loop for the user's own projects - understand, plan, build, prove, commit, recap. Runs only when the user types /jutsu.
+name: j
+description: Personal software development loop for the user's own projects - understand, plan, build, prove, commit, recap. Runs only when the user types /j.
 argument-hint: "[task] (empty to resume)"
 disable-model-invocation: true
 ---
@@ -12,26 +12,26 @@ Request: $ARGUMENTS
 Shared folder: `${CLAUDE_SKILL_DIR}`. Read `RULES.md` there first.
 
 Each phase is its own skill, at `${CLAUDE_SKILL_DIR}/../<skill>/SKILL.md`. Read that file when you
-reach the phase, not before, and follow it. `/jutsu` is the user's permission to do so.
+reach the phase, not before, and follow it. `/j` is the user's permission to do so.
 
 ## Route
 
 - **Empty**: resume the unfinished `.jutsu/*.md` task. Several: list them and ask which. None:
   ask what to do.
 - **A Jira ticket key**: say that Pak Budi handles work tickets, and stop.
-- **A question**: follow `jutsu-explain`.
+- **A question**: follow `j-explain`.
 - **A task**: size it.
 
 ## Size it
 
 - **Tiny**: the change is obvious, in one or two files, with nothing to decide and nothing else
   affected. No plan, no task file:
-  `jutsu-build` → `jutsu-commit` → `jutsu-recap`
+  `j-build` → `j-commit` → `j-recap`
 - **Normal**: everything else:
-  `jutsu-shape` → **wait for approval** → `jutsu-build` → `jutsu-check` → `jutsu-commit` →
-  `jutsu-recap`
+  `j-shape` → **wait for approval** → `j-build` → `j-check` → `j-commit` →
+  `j-recap`
 
-If a tiny task turns out bigger, stop editing and go to `jutsu-shape`.
+If a tiny task turns out bigger, stop editing and go to `j-shape`.
 
 ## Diff script
 
