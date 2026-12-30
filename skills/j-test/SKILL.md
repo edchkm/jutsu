@@ -1,7 +1,7 @@
 ---
 name: j-test
 description: Test a web page in a real browser and make an HTML report with screenshots, video and logs for every case. Runs only when the user types /j-test.
-argument-hint: "<url or feature> [show keys] [show network]"
+argument-hint: "<url or feature> [show keys] [show network] [--detailed-request]"
 disable-model-invocation: true
 ---
 
@@ -66,6 +66,11 @@ Every screenshot and video gets the address bar above the page. The user can ask
 Asked for after a run? `run.sh <name> report --show=keys,network` redoes the pictures without
 testing again. Secret fields show dots. To show single key presses, type with
 `pressSequentially()`, because `fill()` shows the whole text at once.
+
+**`--detailed-request`** saves what each request sent and got back, with headers and time, in the
+logs. Use it when the user asks. If a failure comes from a request and the cause is not clear,
+run again with it and say so. Known secrets are hidden, but other private data is not: tell the
+user to check the logs before sharing that report.
 
 Cases run three at a time. Add `--workers=1` if they change the same data.
 

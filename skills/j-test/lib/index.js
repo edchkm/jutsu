@@ -1,6 +1,7 @@
 // What test files import: Playwright's test, plus `expected` and `step`.
 import { test as base, expect } from '@playwright/test'
 import { recordActivity } from './activity.js'
+import { recordDetails } from './details.js'
 import { recordLogs } from './logs.js'
 
 export { expect }
@@ -10,13 +11,15 @@ export const test = base.extend({
   recorder: async ({ page }, use, testInfo) => {
     const startedAt = Date.now()
     const secondsIn = () => (Date.now() - startedAt) / 1000
-    const logs = recordLogs(page, secondsIn)
+    const details = process.env.J_TEST_DETAILED ? recordDetails() : null
+    const logs = recordLogs(page, secondsIn, details?.describe)
     const activity = await recordActivity(page, secondsIn)
     const story = { expected: '', steps: [], logs: logs.lines, ...activity }
 
     await use({ ...logs, story, secondsIn })
 
     await page.waitForTimeout(600).catch(() => {}) // hold the last frame of the video
+    await details?.settle()
     await testInfo.attach('story', { body: JSON.stringify(story), contentType: 'application/json' })
   },
 

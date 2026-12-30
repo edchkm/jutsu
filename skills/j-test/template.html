@@ -82,10 +82,18 @@
 
   details { margin-top: 32px; }
   .logs { list-style: none; margin-top: 12px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 0.9375rem; }
-  .logs li { display: grid; grid-template-columns: 52px 84px minmax(0, 1fr); gap: 12px; padding: 6px 14px; }
+  .logs li { display: grid; align-items: start; grid-template-columns: 52px 84px minmax(0, 1fr); gap: 12px; padding: 6px 14px; }
   .logs li + li { border-top: 1px solid var(--line); }
   .logs .jump { font-variant-numeric: tabular-nums; }
   .logs .text { overflow-wrap: anywhere; white-space: pre-wrap; }
+  .logs details { margin: 0; }
+  .logs summary { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+  .logs h4 { margin: 16px 0 6px; font-size: 0.9375rem; font-weight: 600; }
+  .logs pre { margin: 0; max-height: 360px; overflow: auto; background: var(--page); border: 1px solid var(--line); }
+  .headers { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 4px 16px; font-size: 0.875rem; }
+  .headers dt { color: var(--soft); overflow-wrap: anywhere; }
+  .headers dd { overflow-wrap: anywhere; }
+  .notice { margin-top: 24px; padding: 12px 16px; border-left: 4px solid var(--fail); background: var(--fail-bg); max-width: 70ch; }
   .logs .step { background: var(--side); font-weight: 600; }
   .logs .problem { background: var(--fail-bg); }
   .logs .problem .kind { color: var(--fail); font-weight: 600; }
@@ -121,6 +129,7 @@
     <section class="overview" id="overview">
       <h2 class="verdict" id="verdict" tabindex="-1"></h2>
       <p class="summary" id="summary"></p>
+      <p class="notice" id="notice" hidden>This report has detailed request data. Known secrets are hidden, but check the logs for private data before you share it.</p>
       <p class="about">Tested on <span id="date"></span> at <a id="url"></a></p>
       <div id="to-fix"></div>
       <h3>Results by group</h3>
@@ -183,6 +192,21 @@
 
   const kinds = { step: 'Step', console: 'Message', warning: 'Warning', error: 'Error', crash: 'Crash', request: 'Request', note: 'Note' }
 
+  const headersOf = (title, headers) => headers.length
+    ? el('details', {},
+        el('summary', { textContent: `${title} (${headers.length})` }),
+        el('dl', { className: 'headers' }, ...headers.flatMap(({ name, value }) => [el('dt', { textContent: name }), el('dd', { textContent: value })])))
+    : null
+
+  const requestDetails = ({ text, details }) => el('details', { className: 'text' },
+    el('summary', { textContent: details.milliseconds === null ? text : `${text} in ${details.milliseconds} ms` }),
+    el('h4', { textContent: 'Sent' }),
+    details.sent ? el('pre', { textContent: details.sent }) : el('p', { className: 'hint', textContent: 'No data sent along.' }),
+    headersOf('Sent headers', details.sentHeaders),
+    el('h4', { textContent: 'Came back' }),
+    details.received ? el('pre', { textContent: details.received }) : el('p', { className: 'hint', textContent: 'Nothing in the answer.' }),
+    headersOf('Answer headers', details.receivedHeaders))
+
   const logsOf = (item, watch) => {
     if (!item.logs.length) return null
     const problems = item.logs.filter((line) => line.problem).length
@@ -191,10 +215,10 @@
         ? el('button', { className: 'jump', textContent: `${line.at.toFixed(1)}s`, title: 'Watch this moment', onclick: () => watch(line.at) })
         : el('span', { textContent: `${line.at.toFixed(1)}s` }),
       el('span', { className: 'kind', textContent: kinds[line.kind] }),
-      el('span', { className: 'text', textContent: line.text })))
+      line.details ? requestDetails(line) : el('span', { className: 'text', textContent: line.text })))
     return el('details', { open: item.status === 'failed' },
       el('summary', { textContent: `Logs (${problems ? plural(problems, 'problem', 'problems') : 'no problems'})` }),
-      el('p', { className: 'hint', textContent: 'What the page did behind the scenes. Click a time to see that moment in the video.' }),
+      el('p', { className: 'hint', textContent: `What the page did behind the scenes. Click a time to see that moment in the video.${data.detailed ? ' Click a request to open it.' : ''}` }),
       el('ol', { className: 'logs' }, ...lines))
   }
 
@@ -288,6 +312,7 @@
   byId('verdict').textContent = verdict()
   byId('summary').textContent = data.summary
   byId('summary').hidden = !data.summary
+  byId('notice').hidden = !data.detailed
   byId('date').textContent = new Date(data.testedAt).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })
   byId('url').textContent = data.url
   if (/^https?:/.test(data.url)) byId('url').href = data.url

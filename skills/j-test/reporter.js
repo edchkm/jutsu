@@ -14,7 +14,7 @@ const hidePassword = (text) => {
   return text.replaceAll(password, '[password]').replaceAll(encodeURIComponent(password), '[password]')
 }
 
-const SHOWN_TEXT = ['expected', 'title', 'text', 'url']
+const SHOWN_TEXT = ['expected', 'title', 'text', 'url', 'value', 'sent', 'received']
 const readStory = (json) => JSON.parse(json, (key, value) => (SHOWN_TEXT.includes(key) ? hidePassword(value) : value))
 
 export default class Reporter {
@@ -49,7 +49,7 @@ export default class Reporter {
         screenshot: step.rawScreenshot && `media/case-${index + 1}-step-${n + 1}.png`,
       })),
     }))
-    const results = { url: process.env.J_TEST_URL, testedAt: new Date().toISOString(), cases }
+    const results = { url: process.env.J_TEST_URL, testedAt: new Date().toISOString(), detailed: Boolean(process.env.J_TEST_DETAILED), cases }
     writeFileSync(join(dir, 'results.json'), JSON.stringify(results, null, 2))
 
     await frameMedia(dir, cases, process.env.J_TEST_SHOW ?? '')
