@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documents</title>
+<title>Jutsu Docs</title>
 <style>
   __THEME__
 
@@ -50,7 +50,7 @@
 <body>
 <div class="layout">
   <nav class="side" aria-label="Documents">
-    <h1 class="brand"><a href="#" id="project"></a></h1>
+    <h1 class="brand"><a href="#">Jutsu Docs <small id="project"></small></a></h1>
     <input id="search" type="search" placeholder="Search" aria-label="Search documents" autocomplete="off">
     <div class="list" id="list"></div>
   </nav>
@@ -165,7 +165,7 @@
     const hash = location.hash
     const doc = documents.find((item) => docLink(item) === hash)
     byId('main').replaceChildren(doc ? documentPage(doc) : overviewPage())
-    document.title = `${doc?.title ?? 'Documents'} | ${project}`
+    document.title = `${doc?.title ?? project} | Jutsu Docs`
     markCurrent()
   }
 

@@ -68,6 +68,7 @@ understand quickly, so the content always wins over decoration.
 
 - The style is close to Notion and Obsidian: a quiet sidebar, one centered column, a big title, short facts
   under it (`.facts`), and boxes (`.callout`) for what matters most.
+- Next to the 術 mark: the brand, such as "Jutsu Report", with the page or project name small under it.
 - The 術 mark and the stitched sidebar edge are the only decoration. Add no more.
 - Red (`--alert`) only means "look here": a failure or a warning.
 - Use the theme's colours and classes before writing new ones. Both light and dark must work.

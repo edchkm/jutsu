@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test report</title>
+<title>Jutsu Report</title>
 <style>
   __THEME__
 
@@ -93,7 +93,7 @@
 <body>
 <div class="layout">
   <nav class="side" id="cases" aria-label="Report">
-    <h1 class="brand" id="title"></h1>
+    <h1 class="brand"><span>Jutsu Report <small id="title"></small></span></h1>
     <button class="side-link" id="summary-link">Summary</button>
   </nav>
   <main>
@@ -299,7 +299,7 @@
     if (event.key === 'ArrowRight') move(1)
   }
 
-  document.title = data.title
+  document.title = `${data.title} | Jutsu Report`
   byId('title').textContent = data.title
   byId('verdict').textContent = verdict()
   byId('summary').textContent = data.summary
